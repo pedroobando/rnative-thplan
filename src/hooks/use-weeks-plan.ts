@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 
-import { getWeeksWithPlan, type PlanWeek } from '@/core/db/queries';
+import { getWeeksPlan, type PlanWeek } from '@/core/actions';
 
 export type UseWeeksPlanResult = {
   /** Semanas con sus días y bloques. */
@@ -40,8 +40,8 @@ function byMostRecent(a: PlanWeek, b: PlanWeek): number {
  * Carga el plan de entrenamiento (semanas → días → bloques) y expone la
  * semana que se está mostrando.
  *
- * El driver de `drizzle-orm/expo-sqlite` es síncrono, así que la lectura se
- * hace dentro de un efecto y se guardan los datos en estado.
+ * La lectura de la base de datos es síncrona, así que se hace dentro de un
+ * efecto y se guardan los datos en estado.
  */
 export function useWeeksPlan(): UseWeeksPlanResult {
   const [weeks, setWeeks] = useState<PlanWeek[]>([]);
@@ -61,7 +61,7 @@ export function useWeeksPlan(): UseWeeksPlanResult {
       // el orden ascendente original (no se toca) y el cálculo de "semana más
       // reciente" sigue siendo correcto porque `byMostRecent` no depende del
       // orden de entrada.
-      setWeeks([...getWeeksWithPlan()].sort(byMostRecent));
+      setWeeks([...getWeeksPlan()].sort(byMostRecent));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Error desconocido.');
       setWeeks([]);

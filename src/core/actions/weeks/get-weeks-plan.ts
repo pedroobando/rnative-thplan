@@ -1,24 +1,9 @@
 import { asc } from 'drizzle-orm';
 
 import { db } from '@/core/db/connections/client';
-import {
-  type ExerciseType,
-  type Week,
-  type WorkoutBlock,
-  type WorkoutDay,
-  weeks,
-  workoutBlocks,
-  workoutDays,
-} from '@/core/db/schemas';
+import { weeks, workoutBlocks, workoutDays } from '@/core/db/schemas';
 
-/** Bloque de un día con su tipo de ejercicio resuelto (puede ser null). */
-export type PlanBlock = WorkoutBlock & { exerciseType: ExerciseType | null };
-
-/** Día de entrenamiento con sus bloques ordenados por `stepOrder`. */
-export type PlanDay = WorkoutDay & { blocks: PlanBlock[] };
-
-/** Semana con sus días ordenados por `dayOfWeek`. */
-export type PlanWeek = Week & { days: PlanDay[] };
+import type { PlanWeek } from './types';
 
 /**
  * Lee todas las semanas con sus días y bloques.
@@ -31,7 +16,7 @@ export type PlanWeek = Week & { days: PlanDay[] };
  * `blocks` no vienen ordenados. Aun así, se aplica un orden defensivo en
  * memoria al final (ver más abajo).
  */
-export function getWeeksWithPlan(): PlanWeek[] {
+export function getWeeksPlan(): PlanWeek[] {
   const result = db.query.weeks.findMany({
     orderBy: asc(weeks.startDate),
     with: {

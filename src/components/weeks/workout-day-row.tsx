@@ -7,7 +7,7 @@ import { ThemedText } from '@/components/themed/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { formatDateShort, formatDayOfWeek, formatFullDate } from '@/utils/format';
 
-import type { PlanDay } from '@/core/db/queries';
+import type { PlanDay } from '@/core/actions';
 
 export type WorkoutDayRowProps = {
   /** Día de entrenamiento con sus bloques. */

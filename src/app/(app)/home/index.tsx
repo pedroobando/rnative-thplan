@@ -9,6 +9,12 @@ import { useSeedExamplePlan, useThemeColor } from '@/hooks';
 /** Rutas absolutas: un href como './themed' desde /home resolvería a /themed. */
 const shortcuts = [
   {
+    href: '/profile',
+    title: 'Perfil',
+    description: 'Datos del atleta y cerrar sesión',
+    icon: 'person-outline',
+  },
+  {
     href: '/weeks',
     title: 'Plan',
     description: 'Semanas, días de entrenamiento y bloques',

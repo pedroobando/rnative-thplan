@@ -31,3 +31,4 @@ export {
   WorkoutDayRow,
   type WorkoutDayRowProps,
 } from '@/components/weeks/workout-day-row';
+export { AthleteForm, type AthleteFormProps, type AthleteFormValues } from '@/components/athlete/athlete-form';

@@ -1,3 +1,4 @@
+export * from './athlete.schema';
 export * from './exercise-types.schema';
 export * from './relations';
 export * from './weeks.schema';

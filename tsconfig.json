@@ -16,5 +16,7 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-  ]
+  ],
+  // TODO: quitar esta exclusión al añadir @types/bun (necesario para tipar 'bun:test').
+  "exclude": ["**/*.test.ts"]
 }
