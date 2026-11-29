@@ -64,8 +64,8 @@ export default function HomeScreen() {
       </View>
 
       <ThemedText type="default" style={styles.intro}>
-        Esta pantalla usa los tokens de color de `src/global.css`, así que se
-        adapta al tema que elijas.
+        Esta pantalla usa los tokens de color de `src/global.css`, así que se adapta al tema que
+        elijas.
       </ThemedText>
 
       <View style={styles.list}>
@@ -109,14 +109,14 @@ const SeedExamplePanel = () => {
     <View style={[styles.devPanel, { borderTopColor: border }]}>
       <ThemedText type="smallBold">Desarrollo</ThemedText>
       <ThemedText type="small" style={styles.description}>
-        Carga el plan de ejemplo (Semanas 2 y 3) para ver la pantalla Plan con
-        datos.
+        Carga el plan de ejemplo (Semanas 2 y 3) para ver la pantalla Plan con datos.
       </ThemedText>
       <ThemedPress
         type="primary"
         onPress={handlePress}
         disabled={state === 'seeding'}
-        accessibilityLabel="Cargar el plan de ejemplo en la base de datos">
+        accessibilityLabel="Cargar el plan de ejemplo en la base de datos"
+      >
         <ThemedText type="semiBold">
           {state === 'seeding'
             ? 'Cargando…'
