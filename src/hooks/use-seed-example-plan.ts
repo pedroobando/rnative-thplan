@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import { hasSeededPlan, seedExamplePlan } from '@/core/db/seed';
+import { hasSeededPlan, seedExamplePlan } from '@/core/actions';
 
 /** Estado del seed de ejemplo. */
 export type SeedExampleState = 'idle' | 'seeding' | 'done' | 'error';

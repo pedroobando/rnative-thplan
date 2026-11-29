@@ -5,7 +5,7 @@ import { ThemedText } from '@/components/themed/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { formatNumber, formatTemplate, formatWorkValue } from '@/utils/format';
 
-import type { PlanBlock } from '@/core/db/queries';
+import type { PlanBlock } from '@/core/actions';
 
 export type WorkoutBlockRowProps = {
   /** Bloque a pintar (con su tipo de ejercicio resuelto). */

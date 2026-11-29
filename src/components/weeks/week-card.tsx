@@ -7,7 +7,7 @@ import { ThemedView } from '@/components/themed/themed-view';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { formatDateRange } from '@/utils/format';
 
-import type { PlanWeek } from '@/core/db/queries';
+import type { PlanWeek } from '@/core/actions';
 
 export type WeekCardProps = {
   /** Semana con sus días y bloques. */

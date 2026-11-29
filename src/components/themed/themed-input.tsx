@@ -64,6 +64,9 @@ export function ThemedInput({
         readOnly={readOnly}
         accessibilityLabel={accessibilityLabel ?? label}
         placeholderTextColor={withAlpha(text)}
+        // Sin esto el texto escrito usa el color por defecto de la plataforma
+        // (negro en Android), que es invisible sobre el fondo oscuro del tema.
+        style={[{ color: text }, rest.style]}
         className={[
           'min-h-12 w-full rounded-lg border px-3 py-2 text-base',
           hasError ? 'border-danger focus:border-danger' : 'border-border focus:border-primary',

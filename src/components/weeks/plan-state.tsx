@@ -47,7 +47,6 @@ export type PlanErrorStateProps = {
 /** Estado de error: la carga del plan falló. */
 export function PlanErrorState({ error, onRetry }: PlanErrorStateProps) {
   const danger = useThemeColor(undefined, 'danger');
-  const background = useThemeColor(undefined, 'background');
 
   return (
     <ThemedView style={styles.container}>
@@ -70,7 +69,7 @@ export function PlanErrorState({ error, onRetry }: PlanErrorStateProps) {
         onPress={onRetry}
         accessibilityLabel="Reintentar"
         style={styles.retry}>
-        <ThemedText style={{ color: background }}>Reintentar</ThemedText>
+        <ThemedText>Reintentar</ThemedText>
       </ThemedPress>
     </ThemedView>
   );

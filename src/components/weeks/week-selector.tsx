@@ -8,7 +8,7 @@ import { ThemedView } from '@/components/themed/themed-view';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { formatDateRange } from '@/utils/format';
 
-import type { PlanWeek } from '@/core/db/queries';
+import type { PlanWeek } from '@/core/actions';
 
 export type WeekSelectorProps = {
   /** Semanas disponibles en el plan. */
@@ -52,9 +52,10 @@ export function WeekSelector({ weeks, selectedWeekId, onSelect }: WeekSelectorPr
   return (
     <>
       {/* Botón principal del plan: relleno `primary` con sombra para que
-          destaque sobre el fondo neutro de la pantalla. El texto va en blanco
-          (no en `background`) porque en los temas oscuros el token `background`
-          es oscuro y perdería contraste sobre el morado del botón. */}
+          destaque sobre el fondo neutro de la pantalla. El color del texto lo
+          decide `ThemedPress`: el que contrasta con el relleno `primary` (el
+          token `background` no sirve: en los temas oscuros es oscuro y
+          perdería contraste sobre el morado del botón). */}
       <ThemedPress
         type="primary"
         onPress={() => setOpen(true)}
@@ -65,11 +66,7 @@ export function WeekSelector({ weeks, selectedWeekId, onSelect }: WeekSelectorPr
         className="rounded-xl"
         style={[styles.trigger, { shadowColor: primary }]}
       >
-        <ThemedText
-          type="semiBold"
-          numberOfLines={1}
-          style={[styles.triggerText, styles.onPrimary]}
-        >
+        <ThemedText type="semiBold" numberOfLines={1} style={styles.triggerText}>
           {triggerLabel}
         </ThemedText>
 
@@ -195,12 +192,10 @@ const styles = StyleSheet.create({
   triggerText: {
     flex: 1,
   },
-  // Texto sobre el relleno `primary`: blanco y con algo de transparencia.
-  onPrimary: {
-    color: '#ffffff',
-  },
+  // Texto sobre el relleno `primary`: hereda el color que pone `ThemedPress`
+  // y se atenúa un poco para diferenciar el rango de fechas del título.
   triggerRange: {
-    color: 'rgba(255, 255, 255, 0.85)',
+    opacity: 0.85,
   },
   backdrop: {
     flex: 1,

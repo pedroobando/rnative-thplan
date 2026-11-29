@@ -31,3 +31,7 @@ export {
   WorkoutDayRow,
   type WorkoutDayRowProps,
 } from '@/components/weeks/workout-day-row';
+export { AthleteForm, type AthleteFormProps, type AthleteFormValues } from '@/components/athlete/athlete-form';
+export { MenuItem, type MenuItemProps } from '@/components/menu/menu-item';
+export { MenuProfileCard, type MenuProfileCardProps } from '@/components/menu/menu-profile-card';
+export { MenuSection, type MenuSectionProps } from '@/components/menu/menu-section';
