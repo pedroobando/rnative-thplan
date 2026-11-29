@@ -1,6 +1,6 @@
-# tplan
+# thplan
 
-**tplan** es una app móvil para consultar y organizar tu plan de
+**thplan** es una app móvil para consultar y organizar tu plan de
 entrenamiento: microciclos (semanas), días de entrenamiento y los bloques de
 ejercicio de cada día.
 
@@ -48,7 +48,7 @@ plan.
 
 ## Estado del proyecto
 
-tplan está en desarrollo: la lectura del plan ya funciona y se guarda de forma
+thplan está en desarrollo: la lectura del plan ya funciona y se guarda de forma
 persistente en el dispositivo, pero la creación y edición de semanas y sesiones
 todavía no está implementada.
 

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "tplan-app",
-    "slug": "tplan-app",
+    "name": "thplan-app",
+    "slug": "thplan-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "tplanapp",
+    "scheme": "thplanapp",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -39,7 +39,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "tplan necesita acceso a tus fotos para elegir la imagen de tu perfil de atleta.",
+          "photosPermission": "thplan necesita acceso a tus fotos para elegir la imagen de tu perfil de atleta.",
           "cameraPermission": false,
           "microphonePermission": false
         }

@@ -27,7 +27,7 @@ por @claude. Haces exactamente lo pedido, en el alcance pedido.
 5. **Verifica.** Ejecuta el comando de verificación indicado en la tarea (o
    `bunx tsc --noEmit` si no se indica) y pega la salida real.
 
-## Reglas del proyecto (tplan-app)
+## Reglas del proyecto (thplan-app)
 
 - **No hagas commits, no cambies de branch.** Deja los cambios en el working tree.
 - Gestor de paquetes: **bun**. Nunca `npm install`/`yarn add`. Dependencias

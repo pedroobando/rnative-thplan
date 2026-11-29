@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "tplan-app",
+      "name": "thplan-app",
       "dependencies": {
         "@expo/vector-icons": "^15.1.1",
         "@noble/hashes": "^2.4.0",
