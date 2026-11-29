@@ -59,9 +59,10 @@ export default function LoginScreen() {
             accessibilityRole="button"
             accessibilityLabel="Entrar"
             accessibilityState={{ disabled: submitting, busy: submitting }}>
-            <ThemedText type="semiBold" themeColor="background">
-              {submitting ? 'Entrando…' : 'Entrar'}
-            </ThemedText>
+            {/* Sin color explícito: `ThemedPress` da el color que contrasta
+                con el relleno `primary` (el token `background` no se lee en
+                modo oscuro). */}
+            <ThemedText type="semiBold">{submitting ? 'Entrando…' : 'Entrar'}</ThemedText>
           </ThemedPress>
 
           {/* Sin recuperación: la contraseña solo se guarda como hash y no hay servidor. */}

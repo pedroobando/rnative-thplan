@@ -7,6 +7,7 @@ import { Uniwind, useUniwind } from 'uniwind';
 import { ThemedText, ThemedView } from '@/components';
 import { appThemes, type AppThemeName } from '@/constants/theme';
 import { useThemeColor } from '@/hooks';
+import { getReadableTextColor } from '@/utils/contrast';
 
 export default function ThemedScreen() {
   const { theme: activeTheme } = useUniwind();
@@ -63,7 +64,10 @@ export default function ThemedScreen() {
                     setOpen(false);
                   }}
                   style={[styles.option, isSelected && { backgroundColor: primary }]}>
-                  <ThemedText style={isSelected ? { color: background } : undefined}>
+                  <ThemedText
+                    style={
+                      isSelected ? { color: getReadableTextColor(primary ?? '#ffffff') } : undefined
+                    }>
                     {item.icon} {item.label} · {item.scheme}
                   </ThemedText>
                 </Pressable>
@@ -76,7 +80,9 @@ export default function ThemedScreen() {
           onPress={applyTheme}
           accessibilityRole="button"
           style={[styles.button, { backgroundColor: primary }]}>
-          <ThemedText style={[styles.buttonText, { color: background }]}>Aplicar</ThemedText>
+          <ThemedText style={[styles.buttonText, { color: getReadableTextColor(primary ?? '#ffffff') }]}>
+            Aplicar
+          </ThemedText>
         </Pressable>
       </ScrollView>
     </ThemedView>

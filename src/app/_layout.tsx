@@ -3,9 +3,9 @@ import { useEffect } from 'react';
 import { SplashScreen, Stack, ThemeProvider } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AuthProvider } from '@/context';
 import '@/global.css';
 import { useAppNavigationTheme, useAuth, useDatabaseMigrations, useThemeColor } from '@/hooks';
+import { useAuthStore } from '@/store';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -17,6 +17,15 @@ export default function RootLayout() {
 
   // Las tablas deben existir antes de mostrar cualquier pantalla que consulte core.
   const { success, error } = useDatabaseMigrations();
+
+  // La sesión se lee de la base de datos: solo se hidrata cuando las tablas existen.
+  const hydrateAuth = useAuthStore((state) => state.hydrate);
+
+  useEffect(() => {
+    if (success) {
+      hydrateAuth();
+    }
+  }, [success, hydrateAuth]);
 
   useEffect(() => {
     if (success || error) {
@@ -32,13 +41,10 @@ export default function RootLayout() {
     return null;
   }
 
-  // El AuthProvider va DESPUÉS de las migraciones: su estado inicial lee la tabla athlete.
   return (
     <GestureHandlerRootView style={{ backgroundColor, flex: 1 }}>
       <ThemeProvider value={navigationTheme}>
-        <AuthProvider>
-          <RootStack />
-        </AuthProvider>
+        <RootStack />
       </ThemeProvider>
     </GestureHandlerRootView>
   );
@@ -50,6 +56,11 @@ export default function RootLayout() {
  */
 function RootStack() {
   const { status } = useAuth();
+
+  // Mientras no se hidrate, los guards verían un estado falso y redirigirían mal.
+  if (status === 'loading') {
+    return null;
+  }
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

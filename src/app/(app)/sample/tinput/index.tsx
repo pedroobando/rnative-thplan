@@ -10,7 +10,6 @@ import {
   ThemedText,
   ThemedView,
 } from '@/components';
-import { useThemeColor } from '@/hooks';
 
 type FormValues = {
   email: string;
@@ -22,7 +21,6 @@ export default function ThemedInputSample() {
   const [age, setAge] = useState('');
   const [phone, setPhone] = useState('');
   const [submitted, setSubmitted] = useState<FormValues | null>(null);
-  const onPrimary = useThemeColor(undefined, 'background');
 
   const {
     control,
@@ -132,7 +130,7 @@ export default function ThemedInputSample() {
           />
 
           <ThemedPress type="primary" onPress={() => handleSubmit(onSubmit)()}>
-            <ThemedText style={[styles.submitLabel, { color: onPrimary }]}>Enviar</ThemedText>
+            <ThemedText style={styles.submitLabel}>Enviar</ThemedText>
           </ThemedPress>
 
           {submitted ? (

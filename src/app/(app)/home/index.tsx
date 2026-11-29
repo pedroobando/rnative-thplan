@@ -5,6 +5,7 @@ import { useUniwind } from 'uniwind';
 
 import { ThemedPress, ThemedText, ThemedView } from '@/components';
 import { useSeedExamplePlan, useThemeColor } from '@/hooks';
+import { getReadableTextColor } from '@/utils/contrast';
 
 /** Rutas absolutas: un href como './themed' desde /home resolvería a /themed. */
 const shortcuts = [
@@ -52,7 +53,13 @@ export default function HomeScreen() {
           </ThemedText>
         </View>
         <View style={[styles.badge, { backgroundColor: primary }]}>
-          <Ionicons name="color-palette" size={20} color="#ffffff" />
+          {/* El icono va sobre el relleno `primary`: necesita el color que
+              contrasta con ese fondo, no el token `text`. */}
+          <Ionicons
+            name="color-palette"
+            size={20}
+            color={getReadableTextColor(primary ?? '#ffffff')}
+          />
         </View>
       </View>
 

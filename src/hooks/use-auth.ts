@@ -1,14 +1,9 @@
-import { useContext } from 'react';
+import { type AuthStore, useAuthStore } from '@/store';
 
-import { AuthContext, type AuthContextValue } from '@/context';
-
-/** Estado y acciones de sesión. Debe usarse dentro de `AuthProvider`. */
-export function useAuth(): AuthContextValue {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error('useAuth debe usarse dentro de <AuthProvider>.');
-  }
-
-  return context;
+/**
+ * Estado y acciones de sesión desde el store global de zustand.
+ * Para suscribirse solo a una parte del estado, usar `useAuthStore` con selector.
+ */
+export function useAuth(): AuthStore {
+  return useAuthStore();
 }

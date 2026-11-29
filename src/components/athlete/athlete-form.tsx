@@ -336,9 +336,9 @@ export function AthleteForm({
         accessibilityRole="button"
         accessibilityLabel={submitLabel}
         accessibilityState={{ disabled: submitting, busy: submitting }}>
-        <ThemedText type="semiBold" themeColor="background">
-          {submitting ? 'Guardando…' : submitLabel}
-        </ThemedText>
+        {/* Sin color explícito: `ThemedPress` da el color que contrasta con
+            el relleno `primary` (el token `background` no se lee en oscuro). */}
+        <ThemedText type="semiBold">{submitting ? 'Guardando…' : submitLabel}</ThemedText>
       </ThemedPress>
     </View>
   );

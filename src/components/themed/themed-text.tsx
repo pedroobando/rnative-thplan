@@ -1,5 +1,7 @@
+import { useContext } from 'react';
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
+import { ThemedPressColorContext } from '@/components/themed/themed-press-context';
 import { Fonts, type ThemeColorToken } from '@/constants/theme';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
@@ -25,7 +27,12 @@ export type ThemedTextProps = TextProps & {
 
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const token = themeColor ?? (type === 'linkPrimary' ? 'primary' : 'text');
-  const color = useThemeColor(undefined, token);
+  const themedColor = useThemeColor(undefined, token);
+
+  // Si el texto está dentro de un botón con fondo de color, manda el color que
+  // contrasta con ese fondo (el token `text` no se lee sobre `primary`).
+  const pressColor = useContext(ThemedPressColorContext);
+  const color = themeColor ? themedColor : (pressColor ?? themedColor);
 
   return <Text style={[{ color }, styles[type], style]} {...rest} />;
 }
