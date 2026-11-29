@@ -13,7 +13,7 @@ export type UseSeedExamplePlanResult = {
   message: string | null;
   /** true si la base de datos ya tiene semanas cargadas. */
   seeded: boolean;
-  /** Carga el plan de ejemplo. Es idempotente. */
+  /** Reemplaza el plan de ejemplo: borra las filas seed-* y las vuelve a insertar. */
   seed: () => void;
 };
 
