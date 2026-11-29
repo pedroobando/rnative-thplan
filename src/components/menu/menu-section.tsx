@@ -1,7 +1,7 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 export type MenuSectionProps = ViewProps & {
   /** Título de la sección, p. ej. "Mi entrenamiento". */
@@ -14,7 +14,7 @@ export type MenuSectionProps = ViewProps & {
  * Agrupa filas de `MenuItem` bajo un título y un subtítulo opcional.
  * Dibuja una línea separadora por encima para delimitar cada bloque.
  */
-export function MenuSection({ title, subtitle, children, style, ...rest }: MenuSectionProps) {
+export const MenuSection = ({ title, subtitle, children, style, ...rest }: MenuSectionProps) => {
   const border = useThemeColor(undefined, 'border');
 
   return (
@@ -30,7 +30,7 @@ export function MenuSection({ title, subtitle, children, style, ...rest }: MenuS
       <View style={styles.items}>{children}</View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   section: {

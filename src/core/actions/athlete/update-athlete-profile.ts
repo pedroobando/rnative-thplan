@@ -24,7 +24,7 @@ import {
  * Actualiza los datos editables del perfil. No toca la contraseña: cambiarla
  * requeriría la anterior y es una acción aparte.
  */
-export function updateAthleteProfile(input: UpdateAthleteProfileInput): AthleteProfile {
+export const updateAthleteProfile = (input: UpdateAthleteProfileInput): AthleteProfile => {
   const previousRow = readAthleteRow();
 
   if (!previousRow) {
@@ -72,4 +72,4 @@ export function updateAthleteProfile(input: UpdateAthleteProfileInput): AthleteP
   }
 
   return toProfile(row);
-}
+};

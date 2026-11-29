@@ -1,4 +1,5 @@
 import { verifyPassword } from '@/core/security';
+import { tryCatchSync } from '@/utils';
 
 import { readAthleteRow, toProfile } from './athlete-row';
 import { AthleteNotFoundError, InvalidCredentialsError } from './errors';
@@ -15,7 +16,7 @@ import { validateEmail } from './validation';
  * Siempre se ejecuta `verifyPassword`, incluso si el email no coincide: así el
  * tiempo de respuesta no revela si el email es el correcto.
  */
-export function loginAthlete(email: string, password: string): AthleteProfile {
+export const loginAthlete = (email: string, password: string): AthleteProfile => {
   const row = readAthleteRow();
 
   if (!row) {
@@ -24,13 +25,8 @@ export function loginAthlete(email: string, password: string): AthleteProfile {
 
   // Un email mal formado no puede coincidir con el guardado, pero validar aquí
   // evita comparar basura; si falla, es credencial incorrecta, no error de campo.
-  let normalizedEmail: string;
-
-  try {
-    normalizedEmail = validateEmail(email);
-  } catch {
-    normalizedEmail = '';
-  }
+  const [validEmail] = tryCatchSync(() => validateEmail(email));
+  const normalizedEmail = validEmail ?? '';
 
   const emailMatches = normalizedEmail === row.email;
   const passwordMatches = verifyPassword(password, row.passwordHash);
@@ -40,4 +36,4 @@ export function loginAthlete(email: string, password: string): AthleteProfile {
   }
 
   return toProfile(row);
-}
+};

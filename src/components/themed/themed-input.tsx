@@ -32,11 +32,11 @@ export type ThemedInputProps = TextInputProps & {
 };
 
 /** Los tokens actuales son hexadecimales; se añade alpha para el placeholder. */
-function withAlpha(color: string | undefined) {
+const withAlpha = (color: string | undefined) => {
   return color && /^#[0-9a-f]{6}$/i.test(color) ? `${color}80` : color;
-}
+};
 
-export function ThemedInput({
+export const ThemedInput = ({
   label,
   helperText,
   error,
@@ -46,7 +46,7 @@ export function ThemedInput({
   editable = true,
   readOnly = false,
   ...rest
-}: ThemedInputProps) {
+}: ThemedInputProps) => {
   const text = useThemeColor(undefined, 'text');
   const hasError = Boolean(error);
   const message = typeof error === 'string' ? error : undefined;
@@ -87,4 +87,4 @@ export function ThemedInput({
       ) : null}
     </View>
   );
-}
+};

@@ -11,7 +11,7 @@ type SwitchColor = ThemeColorToken | string;
  * Resuelve un token del tema o un color literal a un color real.
  * Siempre llama a `useThemeColor` para no romper las reglas de los hooks.
  */
-function useResolvedThemeColor(value: string | undefined, fallbackToken: ThemeColorToken) {
+const useResolvedThemeColor = (value: string | undefined, fallbackToken: ThemeColorToken) => {
   const input = value || fallbackToken;
   const isToken = (themeColorTokens as readonly string[]).includes(input);
 
@@ -19,7 +19,7 @@ function useResolvedThemeColor(value: string | undefined, fallbackToken: ThemeCo
     isToken ? undefined : input,
     isToken ? (input as ThemeColorToken) : fallbackToken,
   );
-}
+};
 
 /**
  * `ThemedSwitch` — wrapper del `Switch` nativo con los colores del tema activo.
@@ -48,7 +48,7 @@ export type ThemedSwitchProps = Omit<
   thumbColor?: SwitchColor;
 };
 
-export function ThemedSwitch({
+export const ThemedSwitch = ({
   value,
   onValueChange,
   activeColor = 'primary',
@@ -56,7 +56,7 @@ export function ThemedSwitch({
   thumbColor = '#ffffff',
   disabled = false,
   ...rest
-}: ThemedSwitchProps) {
+}: ThemedSwitchProps) => {
   const active = useResolvedThemeColor(activeColor, 'primary');
   const inactive = useResolvedThemeColor(inactiveColor, 'border');
   const thumb = useResolvedThemeColor(thumbColor, 'text');
@@ -72,7 +72,7 @@ export function ThemedSwitch({
       ios_backgroundColor={inactive}
     />
   );
-}
+};
 
 /**
  * `ThemedSwitchRow` — fila con etiqueta (y descripción opcional) a la izquierda
@@ -104,7 +104,7 @@ export type ThemedSwitchRowProps = {
   className?: string;
 };
 
-export function ThemedSwitchRow({
+export const ThemedSwitchRow = ({
   title,
   description,
   value,
@@ -114,7 +114,7 @@ export function ThemedSwitchRow({
   inactiveColor,
   thumbColor,
   className,
-}: ThemedSwitchRowProps) {
+}: ThemedSwitchRowProps) => {
   return (
     <Pressable
       accessibilityRole="switch"
@@ -145,4 +145,4 @@ export function ThemedSwitchRow({
       />
     </Pressable>
   );
-}
+};

@@ -1,5 +1,7 @@
 import { ATHLETE_GOAL_VALUES, ATHLETE_SEX_VALUES } from '@/core/db/schemas';
 
+import { toLocalIsoDate } from '@/utils';
+
 import { AthleteValidationError } from './errors';
 import type { AthleteGoal, AthleteSex } from './types';
 
@@ -27,7 +29,7 @@ export const WEIGHT_KG_MAX = 400;
 /** Tope de las notas libres, para no guardarlos como un blob. */
 export const NOTES_MAX = 500;
 
-export function validateFullName(value: string): string {
+export const validateFullName = (value: string): string => {
   const fullName = value.trim();
 
   if (fullName.length < FULL_NAME_MIN || fullName.length > FULL_NAME_MAX) {
@@ -38,10 +40,10 @@ export function validateFullName(value: string): string {
   }
 
   return fullName;
-}
+};
 
 /** Devuelve el email normalizado (sin espacios y en minúsculas). */
-export function validateEmail(value: string): string {
+export const validateEmail = (value: string): string => {
   const email = value.trim().toLowerCase();
 
   if (!EMAIL_PATTERN.test(email) || email.length > 254) {
@@ -49,9 +51,9 @@ export function validateEmail(value: string): string {
   }
 
   return email;
-}
+};
 
-export function validatePhone(value: string): string {
+export const validatePhone = (value: string): string => {
   const phone = value.trim();
 
   if (phone.length < PHONE_MIN || phone.length > PHONE_MAX || !PHONE_PATTERN.test(phone)) {
@@ -62,23 +64,23 @@ export function validatePhone(value: string): string {
   }
 
   return phone;
-}
+};
 
 /** Solo se valida en el alta: al editar el perfil no se cambia la contraseña. */
-export function validatePassword(value: string): void {
+export const validatePassword = (value: string): void => {
   if (value.length < PASSWORD_MIN) {
     throw new AthleteValidationError(
       'password',
       `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres.`,
     );
   }
-}
+};
 
 /**
  * Fecha de nacimiento opcional. Vacía -> null. Si viene, debe ser una fecha
  * real del calendario en formato 'YYYY-MM-DD' y no puede ser futura.
  */
-export function validateBirthDate(value: string | null | undefined, today = new Date()): string | null {
+export const validateBirthDate = (value: string | null | undefined, today = new Date()): string | null => {
   const birthDate = value?.trim() ?? '';
 
   if (birthDate === '') {
@@ -107,13 +109,13 @@ export function validateBirthDate(value: string | null | undefined, today = new 
   }
 
   return birthDate;
-}
+};
 
 /**
  * Sexo opcional con valor controlado. Vacío -> null; cualquier valor fuera
  * de la lista -> error de campo.
  */
-export function validateSex(value: string | null | undefined): AthleteSex | null {
+export const validateSex = (value: string | null | undefined): AthleteSex | null => {
   const sex = value?.trim() ?? '';
 
   if (sex === '') {
@@ -125,10 +127,10 @@ export function validateSex(value: string | null | undefined): AthleteSex | null
   }
 
   return sex as AthleteSex;
-}
+};
 
 /** Objetivo opcional con valor controlado. Vacío -> null. */
-export function validateGoal(value: string | null | undefined): AthleteGoal | null {
+export const validateGoal = (value: string | null | undefined): AthleteGoal | null => {
   const goal = value?.trim() ?? '';
 
   if (goal === '') {
@@ -140,15 +142,15 @@ export function validateGoal(value: string | null | undefined): AthleteGoal | nu
   }
 
   return goal as AthleteGoal;
-}
+};
 
 /**
  * Altura opcional en centímetros. Acepta el texto del input: si no es un
  * número entero dentro del rango, es un error del campo `heightCm`.
  */
-export function validateHeightCm(
+export const validateHeightCm = (
   value: string | number | null | undefined,
-): number | null {
+): number | null => {
   const raw = value ?? '';
 
   if (typeof raw === 'number' ? Number.isNaN(raw) : raw.trim() === '') {
@@ -165,10 +167,10 @@ export function validateHeightCm(
   }
 
   return height;
-}
+};
 
 /** Peso opcional en kilogramos. Acepta decimales dentro del rango. */
-export function validateWeightKg(value: string | number | null | undefined): number | null {
+export const validateWeightKg = (value: string | number | null | undefined): number | null => {
   const raw = value ?? '';
 
   if (typeof raw === 'number' ? Number.isNaN(raw) : raw.trim() === '') {
@@ -188,14 +190,14 @@ export function validateWeightKg(value: string | number | null | undefined): num
   }
 
   return weight;
-}
+};
 
 /**
  * Ruta local de la imagen de perfil. Solo se acepta una ruta de archivo
  * (`file://`): una uri de caché o remota no sobrevive a un reinicio, así que
  * la acción que la produce se encarga de copiarla al directorio persistente.
  */
-export function validateAvatarUri(value: string | null | undefined): string | null {
+export const validateAvatarUri = (value: string | null | undefined): string | null => {
   const uri = value?.trim() ?? '';
 
   if (uri === '') {
@@ -210,10 +212,10 @@ export function validateAvatarUri(value: string | null | undefined): string | nu
   }
 
   return uri;
-}
+};
 
 /** Notas libres opcionales, con un tope de longitud. */
-export function validateNotes(value: string | null | undefined): string | null {
+export const validateNotes = (value: string | null | undefined): string | null => {
   const notes = value?.trim() ?? '';
 
   if (notes === '') {
@@ -228,13 +230,5 @@ export function validateNotes(value: string | null | undefined): string | null {
   }
 
   return notes;
-}
+};
 
-/** Fecha local 'YYYY-MM-DD' (no UTC: el usuario compara con su día de calendario). */
-function toLocalIsoDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
-}

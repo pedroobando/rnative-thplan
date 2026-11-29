@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { AthleteNotFoundError, InvalidCredentialsError } from '@/core/actions';
-import { useAuth } from '@/hooks/use-auth';
+import { tryCatchSync } from '@/utils';
+import { useAuth } from '@/hooks/shared/use-auth';
 
-import { GENERIC_ERROR_MESSAGE } from './error-feedback';
+import { GENERIC_ERROR_MESSAGE } from '@/constants/error-messages';
 
 /**
  * Mensaje único para "no hay atleta" y "credenciales incorrectas": así la UI
@@ -19,7 +20,7 @@ export type UseLoginResult = {
 };
 
 /** Formulario de login. No navega: el cambio de `status` dispara la redirección. */
-export function useLogin(): UseLoginResult {
+export const useLogin = (): UseLoginResult => {
   const { signIn } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,22 +48,22 @@ export function useLogin(): UseLoginResult {
       timerRef.current = setTimeout(() => {
         timerRef.current = null;
 
-        try {
+        const [, cause] = tryCatchSync(() => {
           signIn(email, password);
-        } catch (cause) {
-          if (cause instanceof InvalidCredentialsError || cause instanceof AthleteNotFoundError) {
-            setError(LOGIN_ERROR_MESSAGE);
-          } else {
-            // Error interno: no se muestra su mensaje en crudo.
-            setError(GENERIC_ERROR_MESSAGE);
-          }
-        } finally {
-          setSubmitting(false);
+        });
+
+        if (cause instanceof InvalidCredentialsError || cause instanceof AthleteNotFoundError) {
+          setError(LOGIN_ERROR_MESSAGE);
+        } else if (cause) {
+          // Error interno: no se muestra su mensaje en crudo.
+          setError(GENERIC_ERROR_MESSAGE);
         }
+
+        setSubmitting(false);
       }, 0);
     },
     [signIn],
   );
 
   return { submit, submitting, error };
-}
+};

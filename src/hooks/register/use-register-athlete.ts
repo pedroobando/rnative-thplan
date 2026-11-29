@@ -6,9 +6,10 @@ import {
   AthleteValidationError,
   type RegisterAthleteInput,
 } from '@/core/actions';
-import { useAuth } from '@/hooks/use-auth';
+import { tryCatchSync } from '@/utils';
+import { useAuth } from '@/hooks/shared/use-auth';
 
-import { GENERIC_ERROR_MESSAGE } from './error-feedback';
+import { GENERIC_ERROR_MESSAGE } from '@/constants/error-messages';
 
 export type AthleteFieldErrors = Partial<Record<AthleteField, string>>;
 
@@ -22,7 +23,7 @@ export type UseRegisterAthleteResult = {
 };
 
 /** Alta del atleta. Traduce los errores de validación a errores por campo. */
-export function useRegisterAthlete(): UseRegisterAthleteResult {
+export const useRegisterAthlete = (): UseRegisterAthleteResult => {
   const { register } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,24 +52,24 @@ export function useRegisterAthlete(): UseRegisterAthleteResult {
       timerRef.current = setTimeout(() => {
         timerRef.current = null;
 
-        try {
+        const [, cause] = tryCatchSync(() => {
           register(values);
-        } catch (cause) {
-          if (cause instanceof AthleteValidationError) {
-            setFieldErrors({ [cause.field]: cause.message });
-          } else if (cause instanceof AthleteAlreadyExistsError) {
-            setError(cause.message);
-          } else {
-            // Error interno: no se muestra su mensaje en crudo.
-            setError(GENERIC_ERROR_MESSAGE);
-          }
-        } finally {
-          setSubmitting(false);
+        });
+
+        if (cause instanceof AthleteValidationError) {
+          setFieldErrors({ [cause.field]: cause.message });
+        } else if (cause instanceof AthleteAlreadyExistsError) {
+          setError(cause.message);
+        } else if (cause) {
+          // Error interno: no se muestra su mensaje en crudo.
+          setError(GENERIC_ERROR_MESSAGE);
         }
+
+        setSubmitting(false);
       }, 0);
     },
     [register],
   );
 
   return { submit, submitting, error, fieldErrors };
-}
+};

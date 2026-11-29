@@ -5,7 +5,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ThemedPress } from '@/components/themed/themed-press';
 import { ThemedText } from '@/components/themed/themed-text';
 import { ThemedView } from '@/components/themed/themed-view';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 import { formatDateRange } from '@/utils/format';
 
 import type { PlanWeek } from '@/core/actions';
@@ -25,7 +25,7 @@ export type WeekSelectorProps = {
  * Se construye solo con componentes del proyecto y un `Modal` de React Native
  * (core), sin dependencias nuevas: funciona en Expo Go.
  */
-export function WeekSelector({ weeks, selectedWeekId, onSelect }: WeekSelectorProps) {
+export const WeekSelector = ({ weeks, selectedWeekId, onSelect }: WeekSelectorProps) => {
   const [open, setOpen] = useState(false);
 
   const primary = useThemeColor(undefined, 'primary');
@@ -159,10 +159,10 @@ export function WeekSelector({ weeks, selectedWeekId, onSelect }: WeekSelectorPr
       </Modal>
     </>
   );
-}
+};
 
 /** Capa que cierra el modal al tocarla (por fuera de la hoja). */
-function PressableBackdrop({ onPress }: { onPress: () => void }) {
+const PressableBackdrop = ({ onPress }: { onPress: () => void }) => {
   return (
     <Pressable
       onPress={onPress}
@@ -171,7 +171,7 @@ function PressableBackdrop({ onPress }: { onPress: () => void }) {
       importantForAccessibility="no-hide-descendants"
     />
   );
-}
+};
 
 const styles = StyleSheet.create({
   trigger: {

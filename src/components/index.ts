@@ -13,7 +13,8 @@ export {
 export { ThemedInput, type ThemedInputProps } from '@/components/themed/themed-input';
 export { ThemedText } from '@/components/themed/themed-text';
 export { ThemedView } from '@/components/themed/themed-view';
-export { DayTypeBadge, type DayTypeBadgeProps, type DayType } from '@/components/weeks/day-type-badge';
+export { DayTypeBadge, type DayTypeBadgeProps } from '@/components/weeks/day-type-badge';
+export type { DayType } from '@/utils';
 export {
   PlanEmptyState,
   PlanErrorState,

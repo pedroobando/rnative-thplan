@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 
 import { ThemedPress } from '@/components/themed/themed-press';
 import { ThemedText } from '@/components/themed/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 export type MenuItemProps = {
   /** Nombre de icono de Ionicons (variante outline). */
@@ -25,7 +25,7 @@ export type MenuItemProps = {
  *
  * Con `href` funciona como enlace de Expo Router; sin él, ejecuta `onPress`.
  */
-export function MenuItem({ icon, label, href, onPress, destructive = false }: MenuItemProps) {
+export const MenuItem = ({ icon, label, href, onPress, destructive = false }: MenuItemProps) => {
   const text = useThemeColor(undefined, 'text');
   const danger = useThemeColor(undefined, 'danger');
   const color = destructive ? danger : text;
@@ -58,7 +58,7 @@ export function MenuItem({ icon, label, href, onPress, destructive = false }: Me
       {content}
     </ThemedPress>
   );
-}
+};
 
 const styles = StyleSheet.create({
   label: {

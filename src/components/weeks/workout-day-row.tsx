@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { DayTypeBadge, getDayTypeLabel } from '@/components/weeks/day-type-badge';
+import { DayTypeBadge } from '@/components/weeks/day-type-badge';
 import { WorkoutBlockRow } from '@/components/weeks/workout-block-row';
 import { ThemedText } from '@/components/themed/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
+import { getDayTypeLabel } from '@/utils';
 import { formatDateShort, formatDayOfWeek, formatFullDate } from '@/utils/format';
 
 import type { PlanDay } from '@/core/actions';
@@ -20,7 +21,7 @@ export type WorkoutDayRowProps = {
 
 /** Etiqueta legible del tipo de día (se usa también en accesibilidad). */
 
-export function WorkoutDayRow({ day, expanded, onToggle }: WorkoutDayRowProps) {
+export const WorkoutDayRow = ({ day, expanded, onToggle }: WorkoutDayRowProps) => {
   const text = useThemeColor(undefined, 'text');
 
   const dayName = formatDayOfWeek(day.dayOfWeek);
@@ -93,7 +94,7 @@ export function WorkoutDayRow({ day, expanded, onToggle }: WorkoutDayRowProps) {
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

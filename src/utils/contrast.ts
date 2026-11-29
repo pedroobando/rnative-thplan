@@ -10,7 +10,7 @@
  */
 
 /** Convierte un color hexadecimal o `rgb()` a sus canales RGB. */
-function parseColor(color: string): [number, number, number] | null {
+const parseColor = (color: string): [number, number, number] | null => {
   const value = color.trim().toLowerCase();
 
   // #rgb
@@ -40,10 +40,10 @@ function parseColor(color: string): [number, number, number] | null {
   }
 
   return null;
-}
+};
 
 /** Luminancia relativa de un color (WCAG 2.1). */
-function relativeLuminance(color: string): number {
+const relativeLuminance = (color: string): number => {
   const channels = parseColor(color);
 
   if (!channels) {
@@ -61,24 +61,24 @@ function relativeLuminance(color: string): number {
   });
 
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
+};
 
 /** Ratio de contraste entre dos colores (1 a 21). */
-export function getContrastRatio(foreground: string, background: string): number {
+export const getContrastRatio = (foreground: string, background: string): number => {
   const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
   const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
 
   return (lighter + 0.05) / (darker + 0.05);
-}
+};
 
 /**
  * Devuelve el color de texto (negro o blanco) que mejor contrasta con el
  * fondo indicado. Se usa para el contenido de superficies de color: botones
  * primarios, insignias, etc.
  */
-export function getReadableTextColor(background: string): string {
+export const getReadableTextColor = (background: string): string => {
   const white = '#ffffff';
   const black = '#000000';
 
   return getContrastRatio(white, background) >= getContrastRatio(black, background) ? white : black;
-}
+};

@@ -16,7 +16,7 @@ import type { PlanWeek } from './types';
  * `blocks` no vienen ordenados. Aun así, se aplica un orden defensivo en
  * memoria al final (ver más abajo).
  */
-export function getWeeksPlan(): PlanWeek[] {
+export const getWeeksPlan = (): PlanWeek[] => {
   const result = db.query.weeks.findMany({
     orderBy: asc(weeks.startDate),
     with: {
@@ -51,4 +51,4 @@ export function getWeeksPlan(): PlanWeek[] {
         })),
     }))
     .sort((a, b) => a.startDate.localeCompare(b.startDate));
-}
+};

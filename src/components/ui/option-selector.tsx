@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 /**
  * Selector de una opción entre varias, pensado para móvil.
@@ -33,7 +33,7 @@ export type OptionSelectorProps = {
   disabled?: boolean;
 };
 
-export function OptionSelector({
+export const OptionSelector = ({
   label,
   options,
   value,
@@ -41,7 +41,7 @@ export function OptionSelector({
   error,
   helperText,
   disabled = false,
-}: OptionSelectorProps) {
+}: OptionSelectorProps) => {
   const primary = useThemeColor(undefined, 'primary');
   const background = useThemeColor(undefined, 'background');
   const border = useThemeColor(undefined, 'border');
@@ -90,4 +90,4 @@ export function OptionSelector({
       ) : null}
     </View>
   );
-}
+};

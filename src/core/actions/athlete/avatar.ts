@@ -1,5 +1,7 @@
 import { Directory, File, Paths } from 'expo-file-system';
 
+import { tryCatchSync } from '@/utils';
+
 /**
  * Avatar del atleta: copia la imagen elegida a un directorio persistente.
  *
@@ -21,8 +23,8 @@ const AVATAR_DIRECTORY = 'avatars';
  * Devuelve null si no se ha podido copiar (por ejemplo, en web, donde
  * `expo-file-system` no está soportado, o si la uri de origen no es legible).
  */
-export function saveAvatarImage(pickedUri: string): string | null {
-  try {
+export const saveAvatarImage = (pickedUri: string): string | null => {
+  const [uri] = tryCatchSync(() => {
     const source = new File(pickedUri);
 
     const directory = new Directory(Paths.document, AVATAR_DIRECTORY);
@@ -38,12 +40,12 @@ export function saveAvatarImage(pickedUri: string): string | null {
     source.copySync(destination, { overwrite: true });
 
     return destination.uri;
-  } catch {
-    // Sin copia persistente no hay avatar: mejor no guardarlo que guardar una
-    // ruta que desaparecerá en el próximo reinicio.
-    return null;
-  }
-}
+  });
+
+  // Sin copia persistente no hay avatar: mejor no guardarlo que guardar una
+  // ruta que desaparecerá en el próximo reinicio.
+  return uri;
+};
 
 /**
  * Borra la imagen del avatar del disco.
@@ -51,18 +53,17 @@ export function saveAvatarImage(pickedUri: string): string | null {
  * Los fallos se ignoran: que el archivo siga ahí es inofensivo, y no debe
  * impedir al usuario cambiar o quitar su avatar.
  */
-export function removeAvatarImage(uri: string | null | undefined): void {
+export const removeAvatarImage = (uri: string | null | undefined): void => {
   if (!uri) {
     return;
   }
 
-  try {
+  // Borrado best-effort: si falla, el archivo sobra pero no pasa nada.
+  tryCatchSync(() => {
     const file = new File(uri);
 
     if (file.exists) {
       file.delete();
     }
-  } catch {
-    // Borrado best-effort.
-  }
-}
+  });
+};

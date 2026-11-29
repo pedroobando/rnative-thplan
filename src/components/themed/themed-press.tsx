@@ -2,7 +2,7 @@ import { Pressable, type PressableProps } from 'react-native';
 
 import { ThemedPressColorContext } from '@/components/themed/themed-press-context';
 import { type ThemeColorToken } from '@/constants/theme';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 import { getReadableTextColor } from '@/utils/contrast';
 
 /**
@@ -61,12 +61,12 @@ const fillTokenByType: Record<ThemedPressType, ThemeColorToken | null> = {
  * recibe automáticamente un color que contrasta con ese fondo: el token
  * `text` no es legible sobre `primary` ni en modo claro ni en modo oscuro.
  */
-export function ThemedPress({
+export const ThemedPress = ({
   type = 'default',
   className,
   accessibilityRole = 'button',
   ...rest
-}: ThemedPressProps) {
+}: ThemedPressProps) => {
   return (
     <ThemedPressContent
       type={type}
@@ -75,18 +75,18 @@ export function ThemedPress({
       {...rest}
     />
   );
-}
+};
 
 /**
  * Componente interno: separa el cálculo del color de contraste para poder
  * llamar a los hooks sin condiciones.
  */
-function ThemedPressContent({
+const ThemedPressContent = ({
   type,
   className,
   accessibilityRole,
   ...rest
-}: ThemedPressProps & { type: ThemedPressType }) {
+}: ThemedPressProps & { type: ThemedPressType }) => {
   const fillToken = fillTokenByType[type];
   const fillColor = useThemeColor(undefined, fillToken ?? 'background');
 
@@ -104,4 +104,4 @@ function ThemedPressContent({
       />
     </ThemedPressColorContext.Provider>
   );
-}
+};

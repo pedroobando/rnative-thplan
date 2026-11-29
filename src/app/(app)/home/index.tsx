@@ -96,7 +96,7 @@ export default function HomeScreen() {
  * Solo existe en `__DEV__`: los datos de ejemplo nunca deben colarse en una
  * app real. El seed es idempotente, así que se puede pulsar más de una vez.
  */
-function SeedExamplePanel() {
+const SeedExamplePanel = () => {
   const { state, message, seeded, seed } = useSeedExamplePlan();
   const border = useThemeColor(undefined, 'border');
 
@@ -132,7 +132,7 @@ function SeedExamplePanel() {
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

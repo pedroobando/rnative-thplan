@@ -74,3 +74,17 @@ git checkout -b feature/<slug-descriptivo>
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Convenciones de código
+
+- **Utilidades:** todas las funciones genéricas o útiles para la aplicación van en la carpeta `src/utils/`.
+- **Arrow functions:** todas las funciones se escriben siempre como arrow function, con `export const`. Ejemplo: `export const color = (): void => {}`.
+- **Captura de errores:** siempre que sea necesario capturar errores, usar `tryCatch` (promesas) o `tryCatchSync` (código síncrono) de `src/utils/try-catch.ts`. Devuelven `[data, null]` o `[null, error]`; no usar `try/catch` directamente.
+- **Estado global y específico:** para manejar estados (generales o específicos) se usa **Zustand**. Cada store va en `src/store/[storeName]/`, y dentro de esa carpeta van sus archivos.
+- **Hooks:** los hooks van en `src/hooks/[name]/`, donde `[name]` es el procedimiento o pantalla donde se utilizan. Los hooks globales (auth, tema) van en `src/hooks/shared/`. Nunca se colocan directamente en la raíz de `src/hooks/` (el `index.ts` barrel es la única excepción).
+- **Constantes de mensajes:** los textos de error compartidos van en `src/constants/`.
+
+### Excepciones
+
+- **Pantallas (`src/app/**`):** las pantallas, y los layouts de ruta, siempre se declaran como `export default function [screenName]() {...}`. Es la única excepción a la regla de arrow functions. Los helpers internos de esos archivos (componentes no exportados) sí son arrow functions.
+- **Clases de error (`src/core/actions/athlete/errors.ts`):** son clases porque los hooks necesitan `instanceof` para distinguir errores de dominio.

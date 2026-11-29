@@ -3,6 +3,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 
 import { saveAvatarImage } from '@/core/actions';
+import { tryCatch } from '@/utils';
 import { ThemedPress } from '@/components/themed/themed-press';
 import { ThemedText } from '@/components/themed/themed-text';
 
@@ -25,7 +26,7 @@ export type AthleteAvatarPickerProps = {
   disabled?: boolean;
 };
 
-export function AthleteAvatarPicker({ value, onChange, error, disabled }: AthleteAvatarPickerProps) {
+export const AthleteAvatarPicker = ({ value, onChange, error, disabled }: AthleteAvatarPickerProps) => {
   const [picking, setPicking] = useState(false);
   const [pickError, setPickError] = useState<string | null>(null);
 
@@ -33,38 +34,41 @@ export function AthleteAvatarPicker({ value, onChange, error, disabled }: Athlet
     setPicking(true);
     setPickError(null);
 
-    try {
-      const result = await ImagePicker.launchImageLibraryAsync({
+    const [result, pickerError] = await tryCatch(
+      ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.8,
-      });
+      }),
+    );
 
-      if (result.canceled) {
-        return;
-      }
+    setPicking(false);
 
-      const picked = result.assets[0]?.uri;
-
-      if (!picked) {
-        return;
-      }
-
-      // La uri del picker es de caché: se copia a un directorio persistente.
-      const persistent = saveAvatarImage(picked);
-
-      if (!persistent) {
-        setPickError('No se pudo guardar la imagen. Inténtalo de nuevo.');
-        return;
-      }
-
-      onChange(persistent);
-    } catch {
+    if (pickerError) {
       setPickError('No se pudo abrir la galería de imágenes.');
-    } finally {
-      setPicking(false);
+      return;
     }
+
+    if (result.canceled) {
+      return;
+    }
+
+    const picked = result.assets[0]?.uri;
+
+    if (!picked) {
+      return;
+    }
+
+    // La uri del picker es de caché: se copia a un directorio persistente.
+    const persistent = saveAvatarImage(picked);
+
+    if (!persistent) {
+      setPickError('No se pudo guardar la imagen. Inténtalo de nuevo.');
+      return;
+    }
+
+    onChange(persistent);
   };
 
   const clear = () => {
@@ -126,7 +130,7 @@ export function AthleteAvatarPicker({ value, onChange, error, disabled }: Athlet
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

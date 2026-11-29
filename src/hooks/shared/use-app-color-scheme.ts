@@ -13,7 +13,7 @@
 import { customThemeSchemes } from '@/constants/theme';
 import { useUniwind } from 'uniwind';
 
-export function useAppColorScheme(): 'light' | 'dark' {
+export const useAppColorScheme = (): 'light' | 'dark' => {
   const { theme } = useUniwind();
 
   if (theme === 'dark') {
@@ -25,4 +25,4 @@ export function useAppColorScheme(): 'light' | 'dark' {
   }
 
   return customThemeSchemes[theme] ?? 'light';
-}
+};
