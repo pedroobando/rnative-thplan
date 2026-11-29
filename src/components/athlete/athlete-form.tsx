@@ -84,21 +84,21 @@ const GOAL_OPTIONS = [
  * Los campos están agrupados por secciones porque un bloque plano de inputs
  * es difícil de escanear en pantalla estrecha.
  */
-function FormSection({ title, children }: { title: string; children: ReactNode }) {
+const FormSection = ({ title, children }: { title: string; children: ReactNode }) => {
   return (
     <View style={styles.section}>
       <ThemedText type="smallBold">{title}</ThemedText>
       {children}
     </View>
   );
-}
+};
 
 /**
  * Formulario de atleta (alta y edición). Es presentacional: no sabe nada de la
  * base de datos ni de la sesión. No hay validación en cliente a propósito: las
  * reglas viven solo en la capa de acciones y llegan como `fieldErrors`.
  */
-export function AthleteForm({
+export const AthleteForm = ({
   mode,
   defaultValues,
   fieldErrors = {},
@@ -106,7 +106,7 @@ export function AthleteForm({
   submitting,
   submitLabel,
   onSubmit,
-}: AthleteFormProps) {
+}: AthleteFormProps) => {
   const { control, handleSubmit } = useForm<AthleteFormValues>({
     defaultValues: { ...EMPTY_VALUES, ...defaultValues },
   });
@@ -342,7 +342,7 @@ export function AthleteForm({
       </ThemedPress>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   form: {

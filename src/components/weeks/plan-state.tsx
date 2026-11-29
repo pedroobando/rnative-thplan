@@ -4,7 +4,7 @@ import { ActivityIndicator, StyleSheet } from 'react-native';
 import { ThemedPress } from '@/components/themed/themed-press';
 import { ThemedText } from '@/components/themed/themed-text';
 import { ThemedView } from '@/components/themed/themed-view';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 export type PlanEmptyStateProps = {
   /** Texto secundario que explica qué hacer a continuación. */
@@ -12,9 +12,9 @@ export type PlanEmptyStateProps = {
 };
 
 /** Estado vacío: todavía no hay semanas en la base de datos. */
-export function PlanEmptyState({
+export const PlanEmptyState = ({
   message = 'Crea tu primera semana de entrenamiento para empezar a planificar.',
-}: PlanEmptyStateProps) {
+}: PlanEmptyStateProps) => {
   const primary = useThemeColor(undefined, 'primary');
 
   return (
@@ -35,7 +35,7 @@ export function PlanEmptyState({
       </ThemedText>
     </ThemedView>
   );
-}
+};
 
 export type PlanErrorStateProps = {
   /** Mensaje real del error, para que el usuario sepa qué pasó. */
@@ -45,7 +45,7 @@ export type PlanErrorStateProps = {
 };
 
 /** Estado de error: la carga del plan falló. */
-export function PlanErrorState({ error, onRetry }: PlanErrorStateProps) {
+export const PlanErrorState = ({ error, onRetry }: PlanErrorStateProps) => {
   const danger = useThemeColor(undefined, 'danger');
 
   return (
@@ -73,10 +73,10 @@ export function PlanErrorState({ error, onRetry }: PlanErrorStateProps) {
       </ThemedPress>
     </ThemedView>
   );
-}
+};
 
 /** Estado de carga: el plan se está leyendo de la base de datos. */
-export function PlanLoadingState() {
+export const PlanLoadingState = () => {
   const primary = useThemeColor(undefined, 'primary');
 
   return (
@@ -87,7 +87,7 @@ export function PlanLoadingState() {
       </ThemedText>
     </ThemedView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

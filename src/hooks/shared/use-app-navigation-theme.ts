@@ -22,7 +22,7 @@ import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
 import { useAppColorScheme } from './use-app-color-scheme';
 import { useThemeColor } from './use-theme-color';
 
-export function useAppNavigationTheme(): Theme {
+export const useAppNavigationTheme = (): Theme => {
   const scheme = useAppColorScheme();
   const isDark = scheme === 'dark';
   const base = isDark ? DarkTheme : DefaultTheme;
@@ -46,4 +46,4 @@ export function useAppNavigationTheme(): Theme {
       notification: notification ?? base.colors.notification,
     },
   };
-}
+};

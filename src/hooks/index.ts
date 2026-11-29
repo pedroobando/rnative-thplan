@@ -1,13 +1,13 @@
-export { useAppNavigationTheme } from './use-app-navigation-theme';
-export { useAthleteProfile, type UseAthleteProfileResult } from './use-athlete-profile';
-export { useAuth } from './use-auth';
-export { useDatabaseMigrations } from './use-database-migrations';
-export { useLogin, LOGIN_ERROR_MESSAGE, type UseLoginResult } from './use-login';
+export { useAppNavigationTheme } from './shared/use-app-navigation-theme';
+export { useAuth } from './shared/use-auth';
+export { useThemeColor } from './shared/use-theme-color';
+export { useAthleteProfile, type UseAthleteProfileResult } from './profile/use-athlete-profile';
+export { useDatabaseMigrations } from './root-layout/use-database-migrations';
+export { useLogin, LOGIN_ERROR_MESSAGE, type UseLoginResult } from './login/use-login';
 export {
   useRegisterAthlete,
   type AthleteFieldErrors,
   type UseRegisterAthleteResult,
-} from './use-register-athlete';
-export { useSeedExamplePlan, type UseSeedExamplePlanResult } from './use-seed-example-plan';
-export { useThemeColor } from './use-theme-color';
-export { useWeeksPlan, type UseWeeksPlanResult } from './use-weeks-plan';
+} from './register/use-register-athlete';
+export { useSeedExamplePlan, type UseSeedExamplePlanResult } from './home/use-seed-example-plan';
+export { useWeeksPlan, type UseWeeksPlanResult } from './weeks/use-weeks-plan';

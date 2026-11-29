@@ -10,9 +10,9 @@ import { SEED_SQL } from '@/core/db/seed';
  * Solo la usa el hook de desarrollo; la app real no debe meter datos de
  * ejemplo por su cuenta.
  */
-export function seedExamplePlan(): void {
+export const seedExamplePlan = (): void => {
   expoDatabase.execSync(SEED_SQL);
-}
+};
 
 /**
  * Indica si la base de datos ya tiene semanas cargadas.
@@ -20,10 +20,10 @@ export function seedExamplePlan(): void {
  * Sirve para que la UI de desarrollo no parezca un botón inútil cuando los
  * datos de ejemplo ya están cargados.
  */
-export function hasSeededPlan(): boolean {
+export const hasSeededPlan = (): boolean => {
   const row = expoDatabase.getFirstSync<{ count: number }>(
     'SELECT COUNT(*) AS count FROM weeks',
   );
 
   return (row?.count ?? 0) > 0;
-}
+};

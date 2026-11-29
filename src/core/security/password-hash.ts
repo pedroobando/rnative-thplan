@@ -45,15 +45,15 @@ type ParsedPasswordHash = {
   hash: Uint8Array;
 };
 
-function derive(password: string, salt: Uint8Array, iterations: number, length: number) {
+const derive = (password: string, salt: Uint8Array, iterations: number, length: number) => {
   return pbkdf2(sha256, password, salt, { c: iterations, dkLen: length });
-}
+};
 
 /**
  * Genera el hash listo para guardar. El salt debe ser aleatorio y único por
  * contraseña (ver `generateSalt`); por eso se pasa como parámetro.
  */
-export function hashPassword(password: string, salt: Uint8Array): string {
+export const hashPassword = (password: string, salt: Uint8Array): string => {
   const hash = derive(password, salt, PASSWORD_HASH_ITERATIONS, KEY_LENGTH_BYTES);
 
   return [
@@ -62,7 +62,7 @@ export function hashPassword(password: string, salt: Uint8Array): string {
     bytesToHex(salt),
     bytesToHex(hash),
   ].join(SEPARATOR);
-}
+};
 
 /**
  * Comprueba una contraseña contra un hash almacenado.
@@ -70,7 +70,7 @@ export function hashPassword(password: string, salt: Uint8Array): string {
  * Devuelve false si el formato es inválido en lugar de lanzar: un registro
  * corrupto debe verse como "credenciales incorrectas", no tumbar la app.
  */
-export function verifyPassword(password: string, stored: string): boolean {
+export const verifyPassword = (password: string, stored: string): boolean => {
   const parsed = parsePasswordHash(stored);
 
   if (!parsed) {
@@ -80,9 +80,9 @@ export function verifyPassword(password: string, stored: string): boolean {
   const actual = derive(password, parsed.salt, parsed.iterations, parsed.hash.length);
 
   return constantTimeEqual(actual, parsed.hash);
-}
+};
 
-function parsePasswordHash(stored: string): ParsedPasswordHash | null {
+const parsePasswordHash = (stored: string): ParsedPasswordHash | null => {
   const parts = stored.split(SEPARATOR);
 
   if (parts.length !== 4) {
@@ -115,14 +115,14 @@ function parsePasswordHash(stored: string): ParsedPasswordHash | null {
     salt: hexToBytes(saltHex),
     hash: hexToBytes(hashHex),
   };
-}
+};
 
 /**
  * Comparación en tiempo constante: recorre siempre todos los bytes y no sale
  * en el primero distinto, así el tiempo no revela cuántos bytes coinciden.
  * La longitud no es secreta (la fija el formato), por eso se compara antes.
  */
-function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
+const constantTimeEqual = (a: Uint8Array, b: Uint8Array): boolean => {
   if (a.length !== b.length) {
     return false;
   }
@@ -134,4 +134,4 @@ function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
   }
 
   return diff === 0;
-}
+};

@@ -5,10 +5,11 @@ import {
   AthleteValidationError,
   type UpdateAthleteProfileInput,
 } from '@/core/actions';
-import { useAuth } from '@/hooks/use-auth';
+import { tryCatchSync } from '@/utils';
+import { useAuth } from '@/hooks/shared/use-auth';
 
-import { GENERIC_ERROR_MESSAGE } from './error-feedback';
-import type { AthleteFieldErrors } from './use-register-athlete';
+import { GENERIC_ERROR_MESSAGE } from '@/constants/error-messages';
+import type { AthleteFieldErrors } from '@/hooks/register/use-register-athlete';
 
 export type UseAthleteProfileResult = {
   /** Valores actuales del perfil, para precargar el formulario de edición. */
@@ -20,7 +21,7 @@ export type UseAthleteProfileResult = {
 };
 
 /** Edición del perfil del atleta en sesión. */
-export function useAthleteProfile(): UseAthleteProfileResult {
+export const useAthleteProfile = (): UseAthleteProfileResult => {
   const { athlete, updateProfile } = useAuth();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,24 +66,24 @@ export function useAthleteProfile(): UseAthleteProfileResult {
       timerRef.current = setTimeout(() => {
         timerRef.current = null;
 
-        try {
+        const [, cause] = tryCatchSync(() => {
           updateProfile(values);
-        } catch (cause) {
-          if (cause instanceof AthleteValidationError) {
-            setFieldErrors({ [cause.field]: cause.message });
-          } else if (cause instanceof AthleteNotFoundError) {
-            setError(cause.message);
-          } else {
-            // Error interno: no se muestra su mensaje en crudo.
-            setError(GENERIC_ERROR_MESSAGE);
-          }
-        } finally {
-          setSaving(false);
+        });
+
+        if (cause instanceof AthleteValidationError) {
+          setFieldErrors({ [cause.field]: cause.message });
+        } else if (cause instanceof AthleteNotFoundError) {
+          setError(cause.message);
+        } else if (cause) {
+          // Error interno: no se muestra su mensaje en crudo.
+          setError(GENERIC_ERROR_MESSAGE);
         }
+
+        setSaving(false);
       }, 0);
     },
     [updateProfile],
   );
 
   return { initialValues, save, saving, error, fieldErrors };
-}
+};

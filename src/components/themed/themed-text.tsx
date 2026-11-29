@@ -3,7 +3,7 @@ import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
 import { ThemedPressColorContext } from '@/components/themed/themed-press-context';
 import { Fonts, type ThemeColorToken } from '@/constants/theme';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 export type ThemedTextType =
   | 'default'
@@ -25,7 +25,7 @@ export type ThemedTextProps = TextProps & {
   themeColor?: ThemeColorToken;
 };
 
-export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
+export const ThemedText = ({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) => {
   const token = themeColor ?? (type === 'linkPrimary' ? 'primary' : 'text');
   const themedColor = useThemeColor(undefined, token);
 
@@ -35,7 +35,7 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
   const color = themeColor ? themedColor : (pressColor ?? themedColor);
 
   return <Text style={[{ color }, styles[type], style]} {...rest} />;
-}
+};
 
 const styles = StyleSheet.create({
   small: {

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { WorkoutDayRow } from '@/components/weeks/workout-day-row';
 import { ThemedText } from '@/components/themed/themed-text';
 import { ThemedView } from '@/components/themed/themed-view';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 import { formatDateRange } from '@/utils/format';
 
 import type { PlanWeek } from '@/core/actions';
@@ -27,12 +27,12 @@ export type WeekCardProps = {
 };
 
 /** Tarjeta de una semana con su cabecera y la lista de días. */
-export function WeekCard({
+export const WeekCard = ({
   week,
   expandedDayIds,
   onToggleDay,
   showTitle = true,
-}: WeekCardProps) {
+}: WeekCardProps) => {
   const border = useThemeColor(undefined, 'border');
   const primary = useThemeColor(undefined, 'primary');
 
@@ -78,7 +78,7 @@ export function WeekCard({
       )}
     </ThemedView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {

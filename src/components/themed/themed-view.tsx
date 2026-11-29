@@ -1,7 +1,7 @@
 import { View, type ViewProps } from 'react-native';
 
 import type { ThemeColorToken } from '@/constants/theme';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 export type ThemedViewProps = ViewProps & {
   /**
@@ -17,11 +17,11 @@ export type ThemedViewProps = ViewProps & {
   darkColor?: string;
 };
 
-export function ThemedView({ style, colorScheme, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
+export const ThemedView = ({ style, colorScheme, lightColor, darkColor, ...otherProps }: ThemedViewProps) => {
   const backgroundColor = useThemeColor(
     lightColor || darkColor ? { light: lightColor, dark: darkColor } : undefined,
     colorScheme ?? 'background',
   );
 
   return <View style={[{ backgroundColor }, style]} {...otherProps} />;
-}
+};

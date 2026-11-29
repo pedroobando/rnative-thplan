@@ -54,7 +54,7 @@ export default function RootLayout() {
  * Gate de autenticación. `Stack.Protected` redirige solo: si el estado cambia
  * con la pantalla abierta, la lleva a `redirectTo`.
  */
-function RootStack() {
+const RootStack = () => {
   const { status } = useAuth();
 
   // Mientras no se hidrate, los guards verían un estado falso y redirigirían mal.
@@ -79,4 +79,4 @@ function RootStack() {
       </Stack.Protected>
     </Stack>
   );
-}
+};

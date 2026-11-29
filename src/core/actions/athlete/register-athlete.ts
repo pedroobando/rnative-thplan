@@ -1,6 +1,7 @@
 import { db } from '@/core/db/connections/client';
 import { athlete } from '@/core/db/schemas';
 import { generateSalt, hashPassword } from '@/core/security';
+import { tryCatchSync } from '@/utils';
 
 import { ATHLETE_ID, readAthleteRow, toProfile } from './athlete-row';
 import { AthleteAlreadyExistsError } from './errors';
@@ -29,7 +30,7 @@ import {
  * falla por la PK (dos altas casi simultáneas), se traduce al mismo error:
  * así la UI no tiene que distinguir la carrera del caso normal.
  */
-export function registerAthlete(input: RegisterAthleteInput): AthleteProfile {
+export const registerAthlete = (input: RegisterAthleteInput): AthleteProfile => {
   if (readAthleteRow()) {
     throw new AthleteAlreadyExistsError();
   }
@@ -49,7 +50,7 @@ export function registerAthlete(input: RegisterAthleteInput): AthleteProfile {
   // Salt aleatorio por registro (ver generateSalt); la contraseña nunca se guarda en claro.
   const passwordHash = hashPassword(input.password, generateSalt());
 
-  try {
+  const [, insertError] = tryCatchSync(() => {
     db.insert(athlete)
       .values({
         id: ATHLETE_ID,
@@ -66,13 +67,15 @@ export function registerAthlete(input: RegisterAthleteInput): AthleteProfile {
         notes,
       })
       .run();
-  } catch (cause) {
+  });
+
+  if (insertError) {
     // Si ya aparece una fila, la causa es la carrera de la PK: es "ya existe".
     if (readAthleteRow()) {
       throw new AthleteAlreadyExistsError();
     }
 
-    throw cause;
+    throw insertError;
   }
 
   const row = readAthleteRow();
@@ -82,4 +85,4 @@ export function registerAthlete(input: RegisterAthleteInput): AthleteProfile {
   }
 
   return toProfile(row);
-}
+};

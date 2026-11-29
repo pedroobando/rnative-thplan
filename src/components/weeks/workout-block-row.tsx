@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 import { formatNumber, formatTemplate, formatWorkValue } from '@/utils/format';
 
 import type { PlanBlock } from '@/core/actions';
@@ -19,7 +19,7 @@ export type WorkoutBlockRowProps = {
  *  - sin valor de trabajo pero varias repeticiones: '× 10 reps'
  *  - sin valor de trabajo y una sola repetición: no se muestra la línea
  */
-function formatWorkLine(block: PlanBlock): string | null {
+const formatWorkLine = (block: PlanBlock): string | null => {
   const repetitions = block.repetitions ?? 1;
   const workValue: number | null = block.workValue;
 
@@ -33,10 +33,10 @@ function formatWorkLine(block: PlanBlock): string | null {
   }
 
   return null;
-}
+};
 
 /** Un bloque de ejercicio: paso, nombre del ejercicio y sus detalles. */
-export function WorkoutBlockRow({ block }: WorkoutBlockRowProps) {
+export const WorkoutBlockRow = ({ block }: WorkoutBlockRowProps) => {
   const primary = useThemeColor(undefined, 'primary');
   const border = useThemeColor(undefined, 'border');
 
@@ -126,7 +126,7 @@ export function WorkoutBlockRow({ block }: WorkoutBlockRowProps) {
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

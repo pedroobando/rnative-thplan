@@ -14,7 +14,7 @@ export type SampleBackLinkProps = {
 };
 
 /** Enlace superior reutilizable para volver al menú de `/sample` (o al inicio). */
-export function SampleBackLink({ href = '/sample', label = 'Volver a ejemplos' }: SampleBackLinkProps) {
+export const SampleBackLink = ({ href = '/sample', label = 'Volver a ejemplos' }: SampleBackLinkProps) => {
   const primary = useThemeColor(undefined, 'primary');
 
   return (
@@ -27,7 +27,7 @@ export function SampleBackLink({ href = '/sample', label = 'Volver a ejemplos' }
       </ThemedPress>
     </Link>
   );
-}
+};
 
 const styles = StyleSheet.create({
   link: {

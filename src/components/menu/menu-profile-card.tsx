@@ -4,7 +4,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { ThemedPress } from '@/components/themed/themed-press';
 import { ThemedText } from '@/components/themed/themed-text';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 export type MenuProfileCardProps = {
   /** Nombre completo del atleta en sesión. */
@@ -23,12 +23,12 @@ export type MenuProfileCardProps = {
  * Si no hay foto se muestra un icono de persona sobre el color primario del
  * tema. Toda la tarjeta es pulsable y abre la pantalla de perfil.
  */
-export function MenuProfileCard({
+export const MenuProfileCard = ({
   name,
   email,
   avatarUri,
   href = '/profile',
-}: MenuProfileCardProps) {
+}: MenuProfileCardProps) => {
   const border = useThemeColor(undefined, 'border');
   const primary = useThemeColor(undefined, 'primary');
   const text = useThemeColor(undefined, 'text');
@@ -60,7 +60,7 @@ export function MenuProfileCard({
       </ThemedPress>
     </Link>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {

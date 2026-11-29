@@ -11,7 +11,7 @@ import type { PlanDay } from '@/core/actions/weeks/types';
  * Igual que `getWeeksPlan`, la consulta es síncrona (`.sync()`) y el orden de
  * los bloques se fuerza en la query y en memoria.
  */
-export function getWorkoutDay(dayId: string): PlanDay | null {
+export const getWorkoutDay = (dayId: string): PlanDay | null => {
   const day = db.query.workoutDays
     .findFirst({
       where: eq(workoutDays.id, dayId),
@@ -32,4 +32,4 @@ export function getWorkoutDay(dayId: string): PlanDay | null {
     ...day,
     blocks: [...day.blocks].sort((a, b) => a.stepOrder - b.stepOrder),
   };
-}
+};

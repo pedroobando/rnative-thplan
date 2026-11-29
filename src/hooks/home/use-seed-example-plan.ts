@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 
 import { hasSeededPlan, seedExamplePlan } from '@/core/actions';
+import { tryCatchSync } from '@/utils';
 
 /** Estado del seed de ejemplo. */
 export type SeedExampleState = 'idle' | 'seeding' | 'done' | 'error';
@@ -24,7 +25,7 @@ export type UseSeedExamplePlanResult = {
  * ejemplo por su cuenta, así que el botón que la dispara solo se muestra en
  * `__DEV__`.
  */
-export function useSeedExamplePlan(): UseSeedExamplePlanResult {
+export const useSeedExamplePlan = (): UseSeedExamplePlanResult => {
   const [state, setState] = useState<SeedExampleState>('idle');
   const [message, setMessage] = useState<string | null>(null);
   const [seeded, setSeeded] = useState<boolean>(() => hasSeededPlan());
@@ -33,15 +34,19 @@ export function useSeedExamplePlan(): UseSeedExamplePlanResult {
     setState('seeding');
     setMessage(null);
 
-    try {
+    const [, error] = tryCatchSync(() => {
       seedExamplePlan();
-      setSeeded(true);
-      setState('done');
-    } catch (error) {
+    });
+
+    if (error) {
       setState('error');
       setMessage(error instanceof Error ? error.message : 'Error desconocido.');
+      return;
     }
+
+    setSeeded(true);
+    setState('done');
   }, []);
 
   return { state, message, seeded, seed };
-}
+};

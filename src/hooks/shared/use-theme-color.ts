@@ -31,12 +31,12 @@ export type ThemeColors = {
   dark?: string;
 };
 
-export function useThemeColor(
+export const useThemeColor = (
   colors?: ThemeColors | string,
   name = 'background',
   /** Fuerza un esquema concreto (útil si la app tiene un toggle manual). */
   schemeOverride?: 'light' | 'dark' | null,
-): string | undefined {
+): string | undefined => {
   const appScheme = useAppColorScheme();
   const scheme = schemeOverride ?? appScheme;
 
@@ -62,4 +62,4 @@ export function useThemeColor(
 
   // Sin colores: se usa el valor actual de la variable del tema
   return cssValue;
-}
+};

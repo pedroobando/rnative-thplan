@@ -1,7 +1,8 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useFocusEffect } from 'expo-router';
 
-import { getWeeksPlan, type PlanWeek } from '@/core/actions';
+import { type PlanWeek } from '@/core/actions';
+import { byMostRecent, useWeeksStore } from '@/store';
 
 export type UseWeeksPlanResult = {
   /** Semanas con sus días y bloques. */
@@ -21,54 +22,17 @@ export type UseWeeksPlanResult = {
 };
 
 /**
- * Ordena las semanas de más reciente a más antigua: primero por `startDate`
- * descendente y, a igualdad, por `endDate` descendente.
- */
-function byMostRecent(a: PlanWeek, b: PlanWeek): number {
-  if (a.startDate !== b.startDate) {
-    return a.startDate < b.startDate ? 1 : -1;
-  }
-
-  if (a.endDate !== b.endDate) {
-    return a.endDate < b.endDate ? 1 : -1;
-  }
-
-  return 0;
-}
-
-/**
  * Carga el plan de entrenamiento (semanas → días → bloques) y expone la
- * semana que se está mostrando.
- *
- * La lectura de la base de datos es síncrona, así que se hace dentro de un
- * efecto y se guardan los datos en estado.
+ * semana que se está mostrando. El estado vive en `useWeeksStore`; este hook
+ * solo decide cuándo leer (al enfocar la pantalla) y deriva la semana visible.
  */
-export function useWeeksPlan(): UseWeeksPlanResult {
-  const [weeks, setWeeks] = useState<PlanWeek[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  // Semana elegida por el usuario. Si deja de existir (p. ej. tras un
-  // `reload`), la selección se deriva de la lista actual (la más reciente).
-  const [selectedWeekId, setSelectedWeekId] = useState<string | null>(null);
-
-  const load = useCallback(() => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      // El desplegable de semanas se muestra de más reciente a más antigua,
-      // así que se ordena aquí con `byMostRecent`. La query sigue devolviendo
-      // el orden ascendente original (no se toca) y el cálculo de "semana más
-      // reciente" sigue siendo correcto porque `byMostRecent` no depende del
-      // orden de entrada.
-      setWeeks([...getWeeksPlan()].sort(byMostRecent));
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Error desconocido.');
-      setWeeks([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+export const useWeeksPlan = (): UseWeeksPlanResult => {
+  const weeks = useWeeksStore((state) => state.weeks);
+  const selectedWeekId = useWeeksStore((state) => state.selectedWeekId);
+  const loading = useWeeksStore((state) => state.loading);
+  const error = useWeeksStore((state) => state.error);
+  const load = useWeeksStore((state) => state.load);
+  const selectWeek = useWeeksStore((state) => state.selectWeek);
 
   // La lectura se hace al enfocar la pantalla (no solo al montarla): así, si
   // el plan cambia en la base de datos —por ejemplo tras cargar el seed—,
@@ -106,10 +70,6 @@ export function useWeeksPlan(): UseWeeksPlanResult {
     return weeks.find((week) => week.id === selectedWeekId) ?? latestWeek;
   }, [weeks, selectedWeekId, latestWeek]);
 
-  const selectWeek = useCallback((weekId: string) => {
-    setSelectedWeekId(weekId);
-  }, []);
-
   return {
     weeks,
     selectedWeek,
@@ -119,4 +79,4 @@ export function useWeeksPlan(): UseWeeksPlanResult {
     error,
     reload: load,
   };
-}
+};

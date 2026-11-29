@@ -1,6 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 
 import { generateSessionToken } from '@/core/security';
+import { tryCatch, tryCatchSync } from '@/utils';
 
 /**
  * Sesión persistente del atleta.
@@ -27,16 +28,16 @@ const SESSION_KEY = 'athlete-session';
  * Devuelve null si no hay token, si la clave está vacía o si SecureStore no
  * está disponible (web, error nativo...).
  */
-export function readSessionToken(): string | null {
-  try {
-    const token = SecureStore.getItem(SESSION_KEY);
+export const readSessionToken = (): string | null => {
+  const [token, error] = tryCatchSync(() => SecureStore.getItem(SESSION_KEY));
 
-    return token && token.length > 0 ? token : null;
-  } catch {
-    // SecureStore no disponible (web) o error al leer: sesión en memoria.
+  // SecureStore no disponible (web) o error al leer: sesión en memoria.
+  if (error) {
     return null;
   }
-}
+
+  return token && token.length > 0 ? token : null;
+};
 
 /**
  * Escribe un token de sesión nuevo.
@@ -44,15 +45,13 @@ export function readSessionToken(): string | null {
  * Devuelve true si se guardó, false si SecureStore falló (en ese caso la
  * sesión solo vive en memoria, pero la app sigue funcionando).
  */
-export function writeSessionToken(): boolean {
-  try {
+export const writeSessionToken = (): boolean => {
+  const [, error] = tryCatchSync(() => {
     SecureStore.setItem(SESSION_KEY, generateSessionToken());
+  });
 
-    return true;
-  } catch {
-    return false;
-  }
-}
+  return error === null;
+};
 
 /**
  * Borra el token de sesión.
@@ -62,18 +61,13 @@ export function writeSessionToken(): boolean {
  * la clave vacía (invalida el token al instante) y luego se borra la entrada
  * en segundo plano.
  */
-export function clearSessionToken(): void {
-  try {
+export const clearSessionToken = (): void => {
+  // Sin SecureStore no hay nada que borrar.
+  tryCatchSync(() => {
     SecureStore.setItem(SESSION_KEY, '');
-  } catch {
-    // Sin SecureStore no hay nada que borrar.
-  }
+  });
 
-  try {
-    void SecureStore.deleteItemAsync(SESSION_KEY).catch(() => {
-      // El borrado real es cosmético: el token ya está invalidado.
-    });
-  } catch {
-    // Igual que arriba.
-  }
-}
+  // El borrado real es cosmético: el token ya está invalidado, y `tryCatch`
+  // nunca rechaza, así que no hay nada que manejar aquí.
+  void tryCatch(new Promise<void>((resolve) => resolve(SecureStore.deleteItemAsync(SESSION_KEY))));
+};

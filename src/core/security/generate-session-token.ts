@@ -17,10 +17,10 @@ import { getRandomBytes } from 'expo-crypto';
 export const SESSION_TOKEN_BYTES = 32;
 
 /** Token aleatorio en hexadecimal. */
-export function generateSessionToken(): string {
+export const generateSessionToken = (): string => {
   const bytes = getRandomBytes(SESSION_TOKEN_BYTES);
 
   return Array.from(bytes)
     .map((byte) => byte.toString(16).padStart(2, '0'))
     .join('');
-}
+};

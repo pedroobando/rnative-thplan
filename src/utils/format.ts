@@ -60,7 +60,7 @@ type ParsedDate = {
 };
 
 /** Divide una fecha ISO ('2026-11-09') en año, mes y día sin usar `Date`. */
-function parseIsoDate(iso: string | null | undefined): ParsedDate | null {
+const parseIsoDate = (iso: string | null | undefined): ParsedDate | null => {
   if (!iso) {
     return null;
   }
@@ -79,47 +79,47 @@ function parseIsoDate(iso: string | null | undefined): ParsedDate | null {
   }
 
   return { year, month: monthNumber, day: dayNumber };
-}
+};
 
 /** 'Lunes'…'Domingo'. Los números fuera de 1-7 devuelven 'Día n'. */
-export function formatDayOfWeek(dayOfWeek: number): string {
+export const formatDayOfWeek = (dayOfWeek: number): string => {
   return DAY_NAMES[dayOfWeek - 1] ?? `Día ${dayOfWeek}`;
-}
+};
 
 /** 'ene'…'dic'. */
-export function formatMonthShort(month: number): string {
+export const formatMonthShort = (month: number): string => {
   return MONTH_SHORT[month - 1] ?? '';
-}
+};
 
 /** '9 nov' a partir de una fecha ISO. */
-export function formatDateShort(iso: string | null | undefined): string {
+export const formatDateShort = (iso: string | null | undefined): string => {
   const parsed = parseIsoDate(iso);
   if (!parsed) {
     return '';
   }
 
   return `${parsed.day} ${formatMonthShort(parsed.month)}`;
-}
+};
 
 /** '9 de noviembre de 2026'. */
-export function formatFullDate(iso: string | null | undefined): string {
+export const formatFullDate = (iso: string | null | undefined): string => {
   const parsed = parseIsoDate(iso);
   if (!parsed) {
     return '';
   }
 
   return `${parsed.day} de ${MONTH_LONG[parsed.month - 1] ?? ''} de ${parsed.year}`;
-}
+};
 
 /** '9 de noviembre' (sin año). */
-export function formatDayMonthLong(iso: string | null | undefined): string {
+export const formatDayMonthLong = (iso: string | null | undefined): string => {
   const parsed = parseIsoDate(iso);
   if (!parsed) {
     return '';
   }
 
   return `${parsed.day} de ${MONTH_LONG[parsed.month - 1] ?? ''}`;
-}
+};
 
 /**
  * Rango de fechas de una semana:
@@ -130,11 +130,11 @@ export function formatDayMonthLong(iso: string | null | undefined): string {
  * Con `withYear: false` el año se omite cuando la semana no cruza años:
  * '9 – 15 nov'.
  */
-export function formatDateRange(
+export const formatDateRange = (
   startIso: string,
   endIso: string,
   options?: { withYear?: boolean },
-): string {
+): string => {
   const start = parseIsoDate(startIso);
   const end = parseIsoDate(endIso);
   const withYear = options?.withYear ?? true;
@@ -156,19 +156,19 @@ export function formatDateRange(
   const range = `${start.day} – ${end.day} ${formatMonthShort(start.month)}`;
 
   return withYear ? `${range} ${start.year}` : range;
-}
+};
 
 /** Entero sin decimales si es entero; si no, un decimal con '.'. */
-export function formatNumber(value: number): string {
+export const formatNumber = (value: number): string => {
   if (Number.isInteger(value)) {
     return String(value);
   }
 
   return value.toFixed(1);
-}
+};
 
 /** '30 min', '45 s', '500 m', '5 km', '10 reps'. */
-export function formatWorkValue(value: number, unit: WorkUnit | null | undefined): string {
+export const formatWorkValue = (value: number, unit: WorkUnit | null | undefined): string => {
   const amount = formatNumber(value);
 
   switch (unit) {
@@ -185,7 +185,7 @@ export function formatWorkValue(value: number, unit: WorkUnit | null | undefined
     default:
       return amount;
   }
-}
+};
 
 /** Valores que sustituyen a los placeholders de `exercise_types.display_template`. */
 export type TemplateValues = {
@@ -207,7 +207,7 @@ export type TemplateValues = {
  * Un placeholder NO reconocido se deja tal cual: delata una plantilla mal
  * escrita en lugar de borrarla en silencio.
  */
-export function formatTemplate(template: string, values: TemplateValues): string {
+export const formatTemplate = (template: string, values: TemplateValues): string => {
   const filled = template.replace(/\{(\w+)\}/g, (match, key: string) => {
     switch (key) {
       case 'reps': {
@@ -228,13 +228,13 @@ export function formatTemplate(template: string, values: TemplateValues): string
   });
 
   return cleanTemplate(filled);
-}
+};
 
 /** Marca los placeholders eliminados, para poder limpiar su texto de apoyo. */
 const MISSING = '\u0001';
 
 /** Limpia los restos de un placeholder eliminado. */
-function cleanTemplate(text: string): string {
+const cleanTemplate = (text: string): string => {
   return text
     // El texto que acompañaba al placeholder eliminado se va con él (por
     // ejemplo, "de descanso" en "{rest} de descanso" sin descanso).
@@ -243,4 +243,13 @@ function cleanTemplate(text: string): string {
     .replace(/\s*[+·•|]\s*$/, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
-}
+};
+
+/** Fecha local 'YYYY-MM-DD' (no UTC: el usuario compara con su día de calendario). */
+export const toLocalIsoDate = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
