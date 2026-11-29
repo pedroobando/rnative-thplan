@@ -1,7 +1,14 @@
 import * as SecureStore from 'expo-secure-store';
 
+import { SESSION_TTL_MS } from '@/constants';
 import { generateSessionToken } from '@/core/security';
-import { tryCatch, tryCatchSync } from '@/utils';
+import {
+  createSessionRecord,
+  parseSessionRecord,
+  type SessionRecord,
+  tryCatch,
+  tryCatchSync,
+} from '@/utils';
 
 /**
  * Sesión persistente del atleta.
@@ -11,12 +18,15 @@ import { tryCatch, tryCatchSync } from '@/utils';
  * de "en este dispositivo había una sesión abierta", para que el usuario no
  * tenga que escribir la contraseña otra vez al reabrir la app.
  *
+ * La sesión caduca: se guarda junto al token la fecha de expiración
+ * (`SESSION_TTL_MS`, 7 días). Es un TTL absoluto, no se renueva al usar la app.
+ *
  * SecureStore no está disponible en web y puede fallar por el motivo que sea,
  * así que todas las operaciones están envueltas: si fallan, la app degrada a
  * sesión en memoria (login manual) en lugar de romperse.
  */
 
-/** Clave bajo la que se guarda el token. Solo admite [A-Za-z0-9._-]. */
+/** Clave bajo la que se guarda la sesión. Solo admite [A-Za-z0-9._-]. */
 const SESSION_KEY = 'athlete-session';
 
 /**
@@ -25,36 +35,60 @@ const SESSION_KEY = 'athlete-session';
  * Es síncrono a propósito: el gate de rutas necesita el estado de sesión en
  * el primer render, antes de que sea posible hacer un `await`.
  *
- * Devuelve null si no hay token, si la clave está vacía o si SecureStore no
- * está disponible (web, error nativo...).
+ * Devuelve null si no hay sesión, si ya caducó, si el dato guardado no es
+ * válido o si SecureStore no está disponible (web, error nativo...).
  */
 export const readSessionToken = (): string | null => {
-  const [token, error] = tryCatchSync(() => SecureStore.getItem(SESSION_KEY));
+  return readSessionRecord()?.token ?? null;
+};
+
+/**
+ * Lee el registro de sesión completo (token y fecha de expiración).
+ *
+ * Devuelve null si no hay sesión válida. Se usa para saber cuándo caduca la
+ * sesión (por ejemplo, para avisar al usuario).
+ */
+export const readSessionRecord = (): SessionRecord | null => {
+  const [raw, error] = tryCatchSync(() => SecureStore.getItem(SESSION_KEY));
 
   // SecureStore no disponible (web) o error al leer: sesión en memoria.
   if (error) {
     return null;
   }
 
-  return token && token.length > 0 ? token : null;
+  const record = parseSessionRecord(raw);
+
+  // Sesión caducada o dato inválido (p. ej. token antiguo sin fecha): se
+  // limpia para no volver a comprobarlo en cada arranque.
+  if (!record) {
+    if (raw) {
+      clearSessionToken();
+    }
+
+    return null;
+  }
+
+  return record;
 };
 
 /**
- * Escribe un token de sesión nuevo.
+ * Escribe una sesión nueva: token aleatorio y fecha de expiración.
  *
  * Devuelve true si se guardó, false si SecureStore falló (en ese caso la
  * sesión solo vive en memoria, pero la app sigue funcionando).
  */
 export const writeSessionToken = (): boolean => {
+  const record = createSessionRecord(generateSessionToken(), SESSION_TTL_MS);
+
   const [, error] = tryCatchSync(() => {
-    SecureStore.setItem(SESSION_KEY, generateSessionToken());
+    SecureStore.setItem(SESSION_KEY, JSON.stringify(record));
   });
 
   return error === null;
 };
 
 /**
- * Borra el token de sesión.
+ * Borra la sesión.
  *
  * SecureStore solo ofrece borrado asíncrono (`deleteItemAsync`), pero el
  * estado de sesión se actualiza de forma síncrona. Por eso primero se deja

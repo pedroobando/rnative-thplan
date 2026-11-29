@@ -5,7 +5,7 @@ import {
   clearSessionToken,
   getAthlete,
   loginAthlete,
-  readSessionToken,
+  readSessionRecord,
   registerAthlete,
   type RegisterAthleteInput,
   updateAthleteProfile,
@@ -26,6 +26,11 @@ export type AuthStore = {
   status: AuthStatus;
   /** Perfil sin contraseña. Null si no hay sesión abierta. */
   athlete: AthleteProfile | null;
+  /**
+   * Fecha de expiración de la sesión abierta (epoch en ms). Null si no hay
+   * sesión. La sesión caduca pasado ese momento y hay que volver a hacer login.
+   */
+  sessionExpiresAt: number | null;
   /**
    * Lee el perfil y la sesión. Debe llamarse una vez las migraciones están
    * aplicadas. Es idempotente: las llamadas posteriores no hacen nada.
@@ -51,6 +56,7 @@ export type AuthStore = {
 export const useAuthStore = create<AuthStore>()((set, get) => ({
   status: 'loading',
   athlete: null,
+  sessionExpiresAt: null,
 
   hydrate: () => {
     if (get().status !== 'loading') {
@@ -60,17 +66,21 @@ export const useAuthStore = create<AuthStore>()((set, get) => ({
     const existing = getAthlete();
 
     if (!existing) {
-      set({ status: 'no-athlete', athlete: null });
+      set({ status: 'no-athlete', athlete: null, sessionExpiresAt: null });
       return;
     }
 
-    // Hay perfil y además un token en SecureStore: la sesión seguía abierta
+    // Hay perfil y además una sesión vigente: la sesión seguía abierta
     // cuando se cerró la app, así que se restaura sin pedir la contraseña.
-    // Si SecureStore no está disponible (web), `readSessionToken` devuelve null
-    // y la app degrada a login manual.
-    const token = readSessionToken();
+    // Si la sesión caducó o SecureStore no está disponible (web),
+    // `readSessionRecord` devuelve null y la app degrada a login manual.
+    const record = readSessionRecord();
 
-    set(token ? { status: 'signed-in', athlete: existing } : { status: 'signed-out', athlete: null });
+    set(
+      record
+        ? { status: 'signed-in', athlete: existing, sessionExpiresAt: record.expiresAt }
+        : { status: 'signed-out', athlete: null, sessionExpiresAt: null }
+    );
   },
 
   register: (input) => {
@@ -79,21 +89,21 @@ export const useAuthStore = create<AuthStore>()((set, get) => ({
     // El token se guarda DESPUÉS del alta: si el registro falla, no queda
     // ninguna sesión abierta.
     writeSessionToken();
-    set({ status: 'signed-in', athlete });
+    set({ status: 'signed-in', athlete, sessionExpiresAt: readSessionRecord()?.expiresAt ?? null });
   },
 
   signIn: (email, password) => {
     const athlete = loginAthlete(email, password);
 
     writeSessionToken();
-    set({ status: 'signed-in', athlete });
+    set({ status: 'signed-in', athlete, sessionExpiresAt: readSessionRecord()?.expiresAt ?? null });
   },
 
   // Se borra el perfil de memoria al cerrar sesión: no debe quedar PII sin
   // sesión, y el token persistente se invalida para que no se restaure.
   signOut: () => {
     clearSessionToken();
-    set({ status: 'signed-out', athlete: null });
+    set({ status: 'signed-out', athlete: null, sessionExpiresAt: null });
   },
 
   updateProfile: (input) => {

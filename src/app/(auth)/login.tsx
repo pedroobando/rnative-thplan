@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 
-import { ThemedInput, ThemedPress, ThemedText, ThemedView } from '@/components';
+import {
+  ThemedInput,
+  ThemedPasswordInput,
+  ThemedPress,
+  ThemedText,
+  ThemedView,
+} from '@/components';
 import { useLogin } from '@/hooks';
 
 export default function LoginScreen() {
@@ -34,11 +40,10 @@ export default function LoginScreen() {
             editable={!submitting}
           />
 
-          <ThemedInput
+          <ThemedPasswordInput
             label="Contraseña"
             value={password}
             onChangeText={setPassword}
-            secureTextEntry
             autoCapitalize="none"
             autoCorrect={false}
             autoComplete="password"
