@@ -52,21 +52,27 @@ en `developer`, `buscador` y `elbash`; solo `developer` modifica archivos.
 
 ### Regla del branch (obligatoria)
 
-**Ningún trabajo que implique a `claude` empieza sin un branch de
-trabajo.** Antes de delegar:
+Todo el trabajo —incluido el que implica a `claude`— se hace en un branch de
+trabajo, nunca en `main`. Ver la regla global «Nunca escribas ni modifiques
+código en `main`» en la sección `## Rules`. En resumen:
 
 ```bash
 git checkout -b feature/<slug-descriptivo>
 ```
 
-- Nunca trabajes ni commitees en `main`.
-- El branch se crea una vez por tarea, antes de lanzar a `claude`.
+- El branch se crea una vez por tarea, antes de delegar en `claude`.
 - Los sub-agentes no commitean: dejan los cambios en el working tree y
   el commit lo hace el agente principal tras revisar el informe.
 
 
 ## Rules
 
+- **Nunca escribas ni modifiques código en `main`.** Antes de cualquier cambio
+  (editar, crear o borrar archivos) comprueba la rama activa con
+  `git branch --show-current`. Si es `main`, crea primero un branch de trabajo:
+  `git checkout -b feature/<slug-descriptivo>` y haz todos los cambios ahí.
+  Esta regla aplica a todo el trabajo, incluidos los sub-agentes, y solo
+  exceptúa la redacción de documentación o preguntas al usuario.
 - **Nunca hagas commits.** El agente principal controla el histórico: deja
   los cambios en el working tree y los reporta.
 
