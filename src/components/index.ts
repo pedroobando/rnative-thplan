@@ -11,6 +11,10 @@ export {
   type ThemedSwitchRowProps,
 } from '@/components/themed/themed-switch';
 export { ThemedInput, type ThemedInputProps } from '@/components/themed/themed-input';
+export {
+  ThemedPasswordInput,
+  type ThemedPasswordInputProps,
+} from '@/components/themed/themed-password-input';
 export { ThemedText } from '@/components/themed/themed-text';
 export { ThemedView } from '@/components/themed/themed-view';
 export { DayTypeBadge, type DayTypeBadgeProps } from '@/components/weeks/day-type-badge';
