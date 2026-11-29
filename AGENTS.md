@@ -42,18 +42,17 @@ no existan ahí.
 
 | Agente | Rol | Escribe |
 |---|---|---|
-| `orquestador` | Coordina al resto y entrega un informe único | No |
-| `arquitecto` | Diseño técnico: datos, rutas, capas | No |
-| `disenador` | Diseño de UI: pantallas, componentes, estados | No |
-| `implementador` | Escribe el código y verifica con `tsc` y `expo lint` | Sí |
-| `revisor` | Revisa el resultado | No |
+| `claude` | Coordinador y analista: divide tareas, delega y revisa resultados. No escribe código | No |
+| `developer` | Escribe o modifica código en tareas puntuales y pequeñas que le delega `claude` | Sí |
+| `buscador` | Investiga en la web y lee documentación o URLs. Solo lectura | No |
+| `elbash` | Ejecuta comandos de terminal: tests, lint, tipado, builds y `ls` | No |
 
-Uso típico: «usa el orquestador para añadir la pantalla de semana». El
-orquestador delega a los demás; solo `implementador` modifica archivos.
+Uso típico: «usa @claude para añadir la pantalla de semana». `claude` delega
+en `developer`, `buscador` y `elbash`; solo `developer` modifica archivos.
 
 ### Regla del branch (obligatoria)
 
-**Ningún trabajo que implique al orquestador empieza sin un branch de
+**Ningún trabajo que implique a `claude` empieza sin un branch de
 trabajo.** Antes de delegar:
 
 ```bash
@@ -61,7 +60,7 @@ git checkout -b feature/<slug-descriptivo>
 ```
 
 - Nunca trabajes ni commitees en `main`.
-- El branch se crea una vez por tarea, antes de lanzar al orquestador.
+- El branch se crea una vez por tarea, antes de lanzar a `claude`.
 - Los sub-agentes no commitean: dejan los cambios en el working tree y
   el commit lo hace el agente principal tras revisar el informe.
 
