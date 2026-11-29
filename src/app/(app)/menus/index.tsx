@@ -1,26 +1,20 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView } from 'react-native';
 
-import {
-  MenuItem,
-  MenuProfileCard,
-  MenuSection,
-  ThemedText,
-  ThemedView,
-} from '@/components';
+import { MenuItem, MenuProfileCard, MenuSection, ThemedView } from '@/components';
 import { useAuth } from '@/hooks';
 
 export default function MenusScreen() {
   const { athlete, signOut } = useAuth();
 
   return (
-    <ThemedView style={styles.flex}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.header}>
+    <ThemedView className="flex-1">
+      <ScrollView contentContainerClassName="gap-4 p-4 pb-8">
+        {/* <View className="gap-1">
           <ThemedText type="subtitle">Menú</ThemedText>
-          <ThemedText type="small" style={styles.muted}>
+          <ThemedText type="small" className="opacity-70">
             Tu cuenta y tus herramientas de entrenamiento
           </ThemedText>
-        </View>
+        </View> */}
 
         {athlete ? (
           <MenuProfileCard
@@ -30,15 +24,24 @@ export default function MenusScreen() {
           />
         ) : null}
 
-        <MenuSection
-          title="Mi entrenamiento"
-          subtitle="Tu plan semanal y tus sesiones">
+        <MenuSection title="Mi cuenta" subtitle="Datos personales y acceso">
+          <MenuItem icon="person-circle-outline" label="Mi perfil" href="/profile" />
+        </MenuSection>
+
+        <MenuSection title="Mi entrenamiento" subtitle="Tu plan semanal y tus sesiones">
           <MenuItem icon="calendar-outline" label="Plan de entrenamiento" href="/weeks" />
           <MenuItem icon="walk-outline" label="Correr" href="/correr" />
         </MenuSection>
 
-        <MenuSection title="Mi cuenta" subtitle="Datos personales y acceso">
-          <MenuItem icon="person-circle-outline" label="Mi perfil" href="/profile" />
+        <MenuSection title="Datos" subtitle="Tablas de datos">
+          <MenuItem icon="barbell-outline" label="Tipos de ejercicio" href="/data/exercise-types" />
+          <MenuItem icon="calendar-number-outline" label="Semanas" href="/data/weeks" />
+          <MenuItem icon="today-outline" label="Días de entrenamiento" href="/data/workout-days" />
+          <MenuItem
+            icon="layers-outline"
+            label="Bloques de ejercicio"
+            href="/data/workout-blocks"
+          />
         </MenuSection>
 
         <MenuSection title="Preferencias" subtitle="Apariencia de la aplicación">
@@ -46,31 +49,9 @@ export default function MenusScreen() {
         </MenuSection>
 
         <MenuSection title="Sesión">
-          <MenuItem
-            icon="log-out-outline"
-            label="Cerrar sesión"
-            onPress={signOut}
-            destructive
-          />
+          <MenuItem icon="log-out-outline" label="Cerrar sesión" onPress={signOut} destructive />
         </MenuSection>
       </ScrollView>
     </ThemedView>
   );
 }
-
-const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
-  content: {
-    padding: 16,
-    paddingBottom: 32,
-    gap: 16,
-  },
-  header: {
-    gap: 4,
-  },
-  muted: {
-    opacity: 0.7,
-  },
-});
