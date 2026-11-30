@@ -18,5 +18,6 @@
     "expo-env.d.ts"
   ],
   // TODO: quitar esta exclusión al añadir @types/bun (necesario para tipar 'bun:test').
-  "exclude": ["**/*.test.ts"]
+  // Los tests usan 'bun:test' y 'bun:sqlite', que no existen en el tipado de Expo.
+  "exclude": ["**/*.test.ts", "**/tests/**/*.ts"]
 }
