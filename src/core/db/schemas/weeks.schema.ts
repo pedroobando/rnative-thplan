@@ -1,12 +1,14 @@
 import { sql } from 'drizzle-orm';
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
+import { generateUuid } from '../../../utils/generate-uuid';
+
 /**
  * Microciclos (semanas de entrenamiento).
  * Tabla: weeks
  */
 export const weeks = sqliteTable('weeks', {
-  id: text().primaryKey().$defaultFn(() => crypto.randomUUID()),
+  id: text().primaryKey().$defaultFn(() => generateUuid()),
   name: text().notNull(),
   note: text(),
   startDate: text('start_date').notNull(), // ISO: '2026-11-09'

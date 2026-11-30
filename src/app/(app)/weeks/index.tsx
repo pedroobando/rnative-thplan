@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { PlanEmptyState, PlanErrorState, PlanLoadingState } from '@/components/weeks/plan-state';
@@ -14,61 +14,12 @@ export default function WeeksScreen() {
     selectedWeek,
     selectedWeekId,
     selectWeek,
+    expandedDayIds,
+    toggleDay,
     loading,
     error,
     reload,
   } = useWeeksPlan();
-
-  // Estado de días desplegado POR SEMANA: guarda, para cada semana, los ids
-  // de los días que el usuario ha desplegado o plegado. Así cada semana
-  // conserva su propio estado y al cambiar de selección no se arrastran ids
-  // de días de otra semana.
-  const [expandedByWeek, setExpandedByWeek] = useState<Record<string, string[]>>({});
-
-  // Días desplegados de la semana visible: si el usuario ya ha tocado esa
-  // semana se respeta su elección (ignorando ids que ya no existen); si no,
-  // se despliega por defecto el PRIMER DÍA CON BLOQUES de la semana.
-  const expandedDayIds = useMemo(() => {
-    if (!selectedWeek) {
-      return [];
-    }
-
-    const validDayIds = new Set(selectedWeek.days.map((day) => day.id));
-    const stored = expandedByWeek[selectedWeek.id];
-
-    if (stored) {
-      return stored.filter((dayId) => validDayIds.has(dayId));
-    }
-
-    const firstDayWithBlocks = selectedWeek.days.find((day) => day.blocks.length > 0);
-
-    return firstDayWithBlocks ? [firstDayWithBlocks.id] : [];
-  }, [selectedWeek, expandedByWeek]);
-
-  const toggleDay = useCallback(
-    (dayId: string) => {
-      if (!selectedWeek) {
-        return;
-      }
-
-      setExpandedByWeek((previous) => {
-        const validDayIds = new Set(selectedWeek.days.map((day) => day.id));
-        const stored = previous[selectedWeek.id];
-        const base = stored
-          ? stored.filter((id) => validDayIds.has(id))
-          : (() => {
-              const firstDayWithBlocks = selectedWeek.days.find((day) => day.blocks.length > 0);
-
-              return firstDayWithBlocks ? [firstDayWithBlocks.id] : [];
-            })();
-
-        const next = base.includes(dayId) ? base.filter((id) => id !== dayId) : [...base, dayId];
-
-        return { ...previous, [selectedWeek.id]: next };
-      });
-    },
-    [selectedWeek],
-  );
 
   // Días de entrenamiento de la semana visible (para el resumen de la cabecera).
   const trainingDays = useMemo(() => {

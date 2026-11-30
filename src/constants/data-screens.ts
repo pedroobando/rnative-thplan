@@ -1,6 +1,12 @@
-/** Identificadores de las pantallas de la sección "Datos" (segmento dinámico de la ruta). */
+/**
+ * Identificadores de las pantallas de la sección "Datos" (segmento dinámico de la ruta).
+ *
+ * "exercise-types" no aparece aquí: tiene su propia pantalla estática
+ * (`app/(app)/data/exercise-types/index.tsx`) con el CRUD completo. Las rutas
+ * estáticas tienen prioridad sobre las dinámicas, así que `/data/exercise-types`
+ * nunca llega a `data/[nameScreen]`.
+ */
 export const DATA_SCREEN_NAMES = [
-  'exercise-types',
   'weeks',
   'workout-days',
   'workout-blocks',
@@ -17,10 +23,6 @@ export type DataScreenInfo = {
 
 /** Título y subtítulo de cada tabla de datos, indexados por `nameScreen`. */
 export const DATA_SCREENS: Record<DataScreenName, DataScreenInfo> = {
-  'exercise-types': {
-    title: 'Tipos de ejercicio',
-    subtitle: 'Catálogo de tipos de ejercicio (tabla exercise_types)',
-  },
   weeks: {
     title: 'Semanas',
     subtitle: 'Microciclos de entrenamiento (tabla weeks)',

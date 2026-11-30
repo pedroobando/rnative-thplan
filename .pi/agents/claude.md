@@ -1,7 +1,7 @@
 ---
 name: claude
 display_name: Claude
-description: "Coordinador y analista de código. NO escribe código: delega la escritura en @developer y la información externa en @buscador, y revisa sus resultados."
+description: "Coordinador y analista de código. NO escribe código: delega la escritura en @developer, la información externa en @buscador y los comandos de terminal en @elbash, y revisa sus resultados."
 model: opencode-go/claude-haiku-5-5
 thinking: medium
 color: purple

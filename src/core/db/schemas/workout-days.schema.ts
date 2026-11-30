@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
+import { generateUuid } from '../../../utils/generate-uuid';
 import { weeks } from './weeks.schema';
 
 /**
@@ -10,7 +11,7 @@ import { weeks } from './weeks.schema';
 export const workoutDays = sqliteTable('workout_days', {
   id: text()
     .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
+    .$defaultFn(() => generateUuid()),
   weekId: text('week_id')
     .notNull()
     .references(() => weeks.id, { onDelete: 'cascade' }),

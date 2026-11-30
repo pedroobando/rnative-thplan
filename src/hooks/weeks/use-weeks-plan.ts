@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 
 import { type PlanWeek } from '@/core/actions';
@@ -13,6 +13,10 @@ export type UseWeeksPlanResult = {
   selectedWeekId: string | null;
   /** Cambia la semana visible. */
   selectWeek: (weekId: string) => void;
+  /** Ids de los días desplegados de la semana visible. */
+  expandedDayIds: string[];
+  /** Despliega o pliega un día de la semana visible. */
+  toggleDay: (dayId: string) => void;
   /** true mientras se lee el plan de la base de datos. */
   loading: boolean;
   /** Mensaje del último error, o null si no hay error. */
@@ -23,8 +27,9 @@ export type UseWeeksPlanResult = {
 
 /**
  * Carga el plan de entrenamiento (semanas → días → bloques) y expone la
- * semana que se está mostrando. El estado vive en `useWeeksStore`; este hook
- * solo decide cuándo leer (al enfocar la pantalla) y deriva la semana visible.
+ * semana que se está mostrando. El estado del plan vive en `useWeeksStore`;
+ * este hook solo decide cuándo leer (al enfocar la pantalla), deriva la semana
+ * visible y guarda el estado efímero de los días desplegados.
  */
 export const useWeeksPlan = (): UseWeeksPlanResult => {
   const weeks = useWeeksStore((state) => state.weeks);
@@ -33,6 +38,12 @@ export const useWeeksPlan = (): UseWeeksPlanResult => {
   const error = useWeeksStore((state) => state.error);
   const load = useWeeksStore((state) => state.load);
   const selectWeek = useWeeksStore((state) => state.selectWeek);
+
+  // Estado de días desplegado POR SEMANA: guarda, para cada semana, los ids
+  // de los días que el usuario ha desplegado o plegado. Así cada semana
+  // conserva su propio estado y al cambiar de selección no se arrastran ids
+  // de días de otra semana.
+  const [expandedByWeek, setExpandedByWeek] = useState<Record<string, string[]>>({});
 
   // La lectura se hace al enfocar la pantalla (no solo al montarla): así, si
   // el plan cambia en la base de datos —por ejemplo tras cargar el seed—,
@@ -70,11 +81,58 @@ export const useWeeksPlan = (): UseWeeksPlanResult => {
     return weeks.find((week) => week.id === selectedWeekId) ?? latestWeek;
   }, [weeks, selectedWeekId, latestWeek]);
 
+  // Días desplegados de la semana visible: si el usuario ya ha tocado esa
+  // semana se respeta su elección (ignorando ids que ya no existen); si no,
+  // se despliega por defecto el PRIMER DÍA CON BLOQUES de la semana.
+  const expandedDayIds = useMemo(() => {
+    if (!selectedWeek) {
+      return [];
+    }
+
+    const validDayIds = new Set(selectedWeek.days.map((day) => day.id));
+    const stored = expandedByWeek[selectedWeek.id];
+
+    if (stored) {
+      return stored.filter((dayId) => validDayIds.has(dayId));
+    }
+
+    const firstDayWithBlocks = selectedWeek.days.find((day) => day.blocks.length > 0);
+
+    return firstDayWithBlocks ? [firstDayWithBlocks.id] : [];
+  }, [selectedWeek, expandedByWeek]);
+
+  const toggleDay = useCallback(
+    (dayId: string) => {
+      if (!selectedWeek) {
+        return;
+      }
+
+      setExpandedByWeek((previous) => {
+        const validDayIds = new Set(selectedWeek.days.map((day) => day.id));
+        const stored = previous[selectedWeek.id];
+        const base = stored
+          ? stored.filter((id) => validDayIds.has(id))
+          : (() => {
+              const firstDayWithBlocks = selectedWeek.days.find((day) => day.blocks.length > 0);
+
+              return firstDayWithBlocks ? [firstDayWithBlocks.id] : [];
+            })();
+
+        const next = base.includes(dayId) ? base.filter((id) => id !== dayId) : [...base, dayId];
+
+        return { ...previous, [selectedWeek.id]: next };
+      });
+    },
+    [selectedWeek],
+  );
+
   return {
     weeks,
     selectedWeek,
     selectedWeekId: selectedWeek?.id ?? null,
     selectWeek,
+    expandedDayIds,
+    toggleDay,
     loading,
     error,
     reload: load,

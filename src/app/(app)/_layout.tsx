@@ -99,6 +99,20 @@ export default function AppLayout() {
             tabBarItemStyle: { display: 'none' },
           }}
         />
+
+        {/*
+          "Tipos de ejercicio" tiene su propia pantalla (con CRUD completo), así
+          que se declara como ruta estática. Las rutas estáticas tienen prioridad
+          sobre las dinámicas en el enrutado de Expo Router: `/data/exercise-types`
+          resuelve siempre aquí y nunca cae en `data/[nameScreen]`.
+        */}
+        <Tabs.Screen
+          name="data/exercise-types"
+          options={{
+            title: 'Tipos de ejercicio',
+            tabBarItemStyle: { display: 'none' },
+          }}
+        />
       </Tabs>
     </SafeAreaView>
   );

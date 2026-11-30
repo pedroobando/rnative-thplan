@@ -4,17 +4,19 @@ import { AthleteNotFoundError, InvalidCredentialsError } from '@/core/actions';
 import { tryCatchSync } from '@/utils';
 import { useAuth } from '@/hooks/shared/use-auth';
 
-import { GENERIC_ERROR_MESSAGE } from '@/constants/error-messages';
-
-/**
- * Mensaje único para "no hay atleta" y "credenciales incorrectas": así la UI
- * no revela qué parte falló.
- */
-export const LOGIN_ERROR_MESSAGE = 'Email o contraseña incorrectos.';
+import { GENERIC_ERROR_MESSAGE, LOGIN_ERROR_MESSAGE } from '@/constants/error-messages';
 
 export type UseLoginResult = {
-  /** Intenta abrir sesión. Al tener éxito, el gate de rutas redirige solo. */
-  submit: (email: string, password: string) => void;
+  /** Email introducido por el usuario. */
+  email: string;
+  /** Contraseña introducida por el usuario. */
+  password: string;
+  /** Cambia el email del formulario. */
+  setEmail: (email: string) => void;
+  /** Cambia la contraseña del formulario. */
+  setPassword: (password: string) => void;
+  /** Intenta abrir sesión con los valores del formulario. */
+  submit: () => void;
   submitting: boolean;
   error: string | null;
 };
@@ -22,6 +24,8 @@ export type UseLoginResult = {
 /** Formulario de login. No navega: el cambio de `status` dispara la redirección. */
 export const useLogin = (): UseLoginResult => {
   const { signIn } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,30 +44,27 @@ export const useLogin = (): UseLoginResult => {
     [],
   );
 
-  const submit = useCallback(
-    (email: string, password: string) => {
-      setSubmitting(true);
-      setError(null);
+  const submit = useCallback(() => {
+    setSubmitting(true);
+    setError(null);
 
-      timerRef.current = setTimeout(() => {
-        timerRef.current = null;
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
 
-        const [, cause] = tryCatchSync(() => {
-          signIn(email, password);
-        });
+      const [, cause] = tryCatchSync(() => {
+        signIn(email, password);
+      });
 
-        if (cause instanceof InvalidCredentialsError || cause instanceof AthleteNotFoundError) {
-          setError(LOGIN_ERROR_MESSAGE);
-        } else if (cause) {
-          // Error interno: no se muestra su mensaje en crudo.
-          setError(GENERIC_ERROR_MESSAGE);
-        }
+      if (cause instanceof InvalidCredentialsError || cause instanceof AthleteNotFoundError) {
+        setError(LOGIN_ERROR_MESSAGE);
+      } else if (cause) {
+        // Error interno: no se muestra su mensaje en crudo.
+        setError(GENERIC_ERROR_MESSAGE);
+      }
 
-        setSubmitting(false);
-      }, 0);
-    },
-    [signIn],
-  );
+      setSubmitting(false);
+    }, 0);
+  }, [email, password, signIn]);
 
-  return { submit, submitting, error };
+  return { email, password, setEmail, setPassword, submit, submitting, error };
 };

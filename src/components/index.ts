@@ -40,3 +40,15 @@ export { AthleteForm, type AthleteFormProps, type AthleteFormValues } from '@/co
 export { MenuItem, type MenuItemProps } from '@/components/menu/menu-item';
 export { MenuProfileCard, type MenuProfileCardProps } from '@/components/menu/menu-profile-card';
 export { MenuSection, type MenuSectionProps } from '@/components/menu/menu-section';
+export {
+  ExerciseTypeForm,
+  type ExerciseTypeFormProps,
+} from '@/components/exercise-types/exercise-type-form';
+export {
+  ExerciseTypeListState,
+  type ExerciseTypeListStateProps,
+} from '@/components/exercise-types/exercise-type-list-state';
+export {
+  ExerciseTypeRow,
+  type ExerciseTypeRowProps,
+} from '@/components/exercise-types/exercise-type-row';

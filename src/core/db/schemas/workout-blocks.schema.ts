@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
+import { generateUuid } from '../../../utils/generate-uuid';
 import { exerciseTypes } from './exercise-types.schema';
 import { workoutDays } from './workout-days.schema';
 
@@ -11,7 +12,7 @@ import { workoutDays } from './workout-days.schema';
 export const workoutBlocks = sqliteTable('workout_blocks', {
   id: text()
     .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
+    .$defaultFn(() => generateUuid()),
   workoutDayId: text('workout_day_id')
     .notNull()
     .references(() => workoutDays.id, { onDelete: 'cascade' }),
