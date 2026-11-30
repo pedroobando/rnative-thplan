@@ -8,7 +8,6 @@ import { ThemedPress } from '@/components/themed/themed-press';
 import { ThemedText } from '@/components/themed/themed-text';
 import { ThemedView } from '@/components/themed/themed-view';
 import { type ExerciseType, useExerciseTypes } from '@/hooks';
-import { useThemeColor } from '@/hooks/shared/use-theme-color';
 
 /**
  * Gestión del catálogo de tipos de ejercicio: listado, alta, edición y
@@ -57,8 +56,6 @@ export default function ExerciseTypesScreen() {
     [remove],
   );
 
-  const border = useThemeColor(undefined, 'border');
-
   const listState = useMemo(() => {
     if (error) {
       return <ExerciseTypeListState variant="error" error={error} onRetry={reload} />;
@@ -97,20 +94,7 @@ export default function ExerciseTypesScreen() {
           </ThemedPress>
         </View>
 
-        {formMode ? (
-          <ThemedView style={[styles.formCard, { borderColor: border }]}>
-            <ExerciseTypeForm
-              mode={formMode}
-              values={values}
-              onChange={setValues}
-              fieldErrors={fieldErrors}
-              error={operationError}
-              submitting={submitting}
-              onSubmit={() => void submitForm()}
-              onCancel={closeForm}
-            />
-          </ThemedView>
-        ) : operationError ? (
+        {formMode === null && operationError ? (
           <ThemedText type="small" themeColor="danger" accessibilityRole="alert">
             {operationError}
           </ThemedText>
@@ -132,6 +116,18 @@ export default function ExerciseTypesScreen() {
           </View>
         )}
       </ScrollView>
+
+      <ExerciseTypeForm
+        visible={formMode !== null}
+        mode={formMode ?? 'create'}
+        values={values}
+        onChange={setValues}
+        fieldErrors={fieldErrors}
+        error={operationError}
+        submitting={submitting}
+        onSubmit={() => void submitForm()}
+        onCancel={closeForm}
+      />
     </ThemedView>
   );
 }
@@ -147,10 +143,5 @@ const styles = StyleSheet.create({
   },
   headerText: { flex: 1, gap: 2 },
   subtitle: { opacity: 0.8 },
-  formCard: {
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 16,
-  },
   list: { gap: 10 },
 });
