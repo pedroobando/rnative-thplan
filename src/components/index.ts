@@ -27,6 +27,13 @@ export {
   type PlanErrorStateProps,
 } from '@/components/weeks/plan-state';
 export { WeekCard, type WeekCardProps } from '@/components/weeks/week-card';
+export { WeekListItem, type WeekListItemProps } from '@/components/weeks/week-list-item';
+export { CreatePlanTabs } from '@/components/weeks/create-plan-tabs';
+export {
+  PlanTabPlaceholder,
+  type PlanTabPlaceholderProps,
+} from '@/components/weeks/plan-tab-placeholder';
+export { WeekForm, type WeekFormProps } from '@/components/weeks/week-form';
 export { WeekSelector, type WeekSelectorProps } from '@/components/weeks/week-selector';
 export {
   WorkoutBlockRow,
@@ -40,6 +47,8 @@ export { AthleteForm, type AthleteFormProps, type AthleteFormValues } from '@/co
 export { MenuItem, type MenuItemProps } from '@/components/menu/menu-item';
 export { MenuProfileCard, type MenuProfileCardProps } from '@/components/menu/menu-profile-card';
 export { MenuSection, type MenuSectionProps } from '@/components/menu/menu-section';
+export { DayForm, type DayFormProps } from '@/components/days/day-form';
+export { DayListItem, type DayListItemProps } from '@/components/days/day-list-item';
 export {
   ExerciseTypeForm,
   type ExerciseTypeFormProps,

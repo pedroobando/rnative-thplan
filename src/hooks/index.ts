@@ -12,6 +12,20 @@ export {
 export { useSeedExamplePlan, type UseSeedExamplePlanResult } from './home/use-seed-example-plan';
 export { useWeeksPlan, type UseWeeksPlanResult } from './weeks/use-weeks-plan';
 export {
+  useWeekAdmin,
+  type UseWeekAdminResult,
+  type WeekFieldErrors,
+  type WeekFormMode,
+  type WeekFormValues,
+} from './weeks/use-week-admin';
+export {
+  useDayAdmin,
+  type DayFieldErrors,
+  type DayFormMode,
+  type DayFormValues,
+  type UseDayAdminResult,
+} from './days/use-day-admin';
+export {
   useExerciseTypes,
   type ExerciseType,
   type ExerciseTypeFieldErrors,

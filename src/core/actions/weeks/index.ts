@@ -1,3 +1,4 @@
+export { getWeeks } from './get-weeks';
 export { getWeeksPlan } from './get-weeks-plan';
 export { hasSeededPlan, seedExamplePlan } from './seed-example-plan';
 export { createWeek } from './create-week';

@@ -113,6 +113,12 @@ export default function AppLayout() {
             tabBarItemStyle: { display: 'none' },
           }}
         />
+
+        {/*
+          "Semanas" (lista + pestañas de creación) ya no vive en las pestañas:
+          está en el grupo `(weekdata)`, que se abre como pila y muestra su
+          propia flecha de "volver". Por eso aquí no se declara.
+        */}
       </Tabs>
     </SafeAreaView>
   );
