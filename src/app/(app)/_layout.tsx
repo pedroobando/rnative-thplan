@@ -67,16 +67,38 @@ export default function AppLayout() {
           }}
         />
 
-        {/* <Tabs.Screen name="profile" options={{ title: 'Perfil', tabBarButton: () => null }} /> */}
-        {/* <Tabs.Screen
-          name="themed"
-          options={{ title: 'Tema', tabBarButton: () => null }}
+        {/*
+          Pantallas que se abren desde el menú (perfil, tema y tablas de datos).
+          En el `Tabs` de JS de Expo Router 58 solo se renderizan las rutas
+          declaradas en el layout: las que existen únicamente en el sistema de
+          archivos se redirigen a la pestaña inicial y nunca se muestran.
+          Se declaran aquí y se ocultan del tab bar con
+          `tabBarItemStyle: { display: 'none' }` (con `href: null` la pantalla
+          quedaría inalcanzable).
+        */}
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: 'Perfil',
+            tabBarItemStyle: { display: 'none' },
+          }}
         />
 
         <Tabs.Screen
-          name="sample"
-          options={{ title: 'Ejemplos', tabBarButton: () => null }}
-        /> */}
+          name="themed"
+          options={{
+            title: 'Tema',
+            tabBarItemStyle: { display: 'none' },
+          }}
+        />
+
+        <Tabs.Screen
+          name="data/[nameScreen]"
+          options={{
+            title: 'Datos',
+            tabBarItemStyle: { display: 'none' },
+          }}
+        />
       </Tabs>
     </SafeAreaView>
   );
