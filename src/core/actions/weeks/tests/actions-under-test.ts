@@ -10,5 +10,5 @@ import { installTestDatabase } from '@/core/actions/tests/test-database';
 
 installTestDatabase();
 
-export const { createWeek, deleteWeek, findWeekById, getWeeksPlan, updateWeek } =
+export const { createWeek, deleteWeek, findWeekById, getWeeks, getWeeksPlan, updateWeek } =
   await import('../index');

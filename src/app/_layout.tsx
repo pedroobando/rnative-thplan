@@ -72,6 +72,7 @@ const RootStack = () => {
         redirectTo={status === 'no-athlete' ? '/register' : '/login'}
       >
         <Stack.Screen name="(app)" />
+        <Stack.Screen name="(weekdata)" />
       </Stack.Protected>
 
       <Stack.Protected guard={status !== 'signed-in'} redirectTo="/home">

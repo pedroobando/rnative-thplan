@@ -35,7 +35,7 @@ export default function MenusScreen() {
 
         <MenuSection title="Datos" subtitle="Tablas de datos">
           <MenuItem icon="barbell-outline" label="Tipos de ejercicio" href="/data/exercise-types" />
-          <MenuItem icon="calendar-number-outline" label="Semanas" href="/data/weeks" />
+          <MenuItem icon="calendar-number-outline" label="Semanas" href="/week-data" />
           <MenuItem icon="today-outline" label="Días de entrenamiento" href="/data/workout-days" />
           <MenuItem
             icon="layers-outline"

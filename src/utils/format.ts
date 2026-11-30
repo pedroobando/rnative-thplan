@@ -245,6 +245,23 @@ const cleanTemplate = (text: string): string => {
     .trim();
 };
 
+/**
+ * Fecha ISO corta ('2026-11-09') como `Date` en hora local (medianoche).
+ *
+ * Al revés que `toLocalIsoDate`: se usa para alimentar al selector nativo de
+ * fechas, que trabaja con objetos `Date`. La hora local evita el salto de día
+ * que provoca `new Date('2026-11-09')` (que se interpreta como UTC).
+ */
+export const isoToLocalDate = (iso: string | null | undefined): Date | null => {
+  const parsed = parseIsoDate(iso);
+
+  if (!parsed) {
+    return null;
+  }
+
+  return new Date(Number(parsed.year), parsed.month - 1, parsed.day);
+};
+
 /** Fecha local 'YYYY-MM-DD' (no UTC: el usuario compara con su día de calendario). */
 export const toLocalIsoDate = (date: Date): string => {
   const year = date.getFullYear();

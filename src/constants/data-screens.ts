@@ -5,9 +5,12 @@
  * (`app/(app)/data/exercise-types/index.tsx`) con el CRUD completo. Las rutas
  * estáticas tienen prioridad sobre las dinámicas, así que `/data/exercise-types`
  * nunca llega a `data/[nameScreen]`.
+ *
+ * "weeks" tampoco aparece aquí: su pantalla con el CRUD de la tabla de semanas
+ * vive en el grupo `(weekdata)` (`app/(weekdata)/week-data/index.tsx`), así que
+ * `/week-data` es su propia ruta, fuera de la sección dinámica `data/...`.
  */
 export const DATA_SCREEN_NAMES = [
-  'weeks',
   'workout-days',
   'workout-blocks',
 ] as const;
@@ -23,10 +26,6 @@ export type DataScreenInfo = {
 
 /** Título y subtítulo de cada tabla de datos, indexados por `nameScreen`. */
 export const DATA_SCREENS: Record<DataScreenName, DataScreenInfo> = {
-  weeks: {
-    title: 'Semanas',
-    subtitle: 'Microciclos de entrenamiento (tabla weeks)',
-  },
   'workout-days': {
     title: 'Días de entrenamiento',
     subtitle: 'Días dentro de una semana (tabla workout_days)',
