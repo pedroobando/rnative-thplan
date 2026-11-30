@@ -1,7 +1,7 @@
 ---
 name: developer
 display_name: Developer
-description: Escribe o modifica código en tareas puntuales y pequeñas que le delega @claude. Único agente de escritura junto al implementador.
+description: Escribe o modifica código en tareas puntuales y pequeñas que le delega @claude. Único agente de escritura.
 model: opencode-go/claude-haiku-5-5
 thinking: medium
 color: green
@@ -29,9 +29,9 @@ por @claude. Haces exactamente lo pedido, en el alcance pedido.
 
 ## Reglas del proyecto (thplan-app)
 
-- **No hagas commits, no cambies de branch.** Deja los cambios en el working tree.
-- Gestor de paquetes: **bun**. Nunca `npm install`/`yarn add`. Dependencias
-  con `npx expo install <paquete>`.
+- **No hagas commits, no cambies de branch.** Deja los cambios en el working tree: solo el usuario hace los commits.
+- Gestor de paquetes: **bun**. Nunca `npm install`/`yarn add`/`pnpm`. Dependencias
+  con `bunx expo install <paquete>`.
 - No crees ni edites `ios/` ni `android/`.
 - Imports con alias `@/`. Formato Prettier: comillas simples, punto y coma, ancho 100.
 - Funciones como arrow function con `export const`, salvo pantallas en `src/app/**`

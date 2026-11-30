@@ -10,7 +10,7 @@ export {
   ExerciseTypeValidationError,
   type ExerciseTypeField,
 } from './errors';
-export type { CreateExerciseTypeInput, UpdateExerciseTypeInput } from './types';
+export type { CreateExerciseTypeInput, ExerciseType, UpdateExerciseTypeInput } from './types';
 export {
   DISPLAY_TEMPLATE_MAX,
   EXERCISE_TYPE_NAME_MAX,

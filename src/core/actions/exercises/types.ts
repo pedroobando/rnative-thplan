@@ -5,6 +5,14 @@
  * para leer, editar o borrar.
  */
 
+/**
+ * Fila del catálogo de tipos de ejercicio.
+ *
+ * Se reexporta desde la capa de acciones para que las pantallas y los hooks
+ * no tengan que importar el schema de la base de datos.
+ */
+export type { ExerciseType } from '@/core/db/schemas';
+
 /** Datos para crear un tipo de ejercicio. */
 export type CreateExerciseTypeInput = {
   name: string;

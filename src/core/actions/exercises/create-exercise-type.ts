@@ -1,6 +1,6 @@
 import { db } from '@/core/db/connections/client';
 import { type ExerciseType, exerciseTypes } from '@/core/db/schemas';
-import { tryCatchSync } from '@/utils';
+import { generateUuid, tryCatchSync } from '@/utils';
 
 import { ExerciseTypeNameAlreadyExistsError } from './errors';
 import { findExerciseTypeById, isExerciseTypeNameTaken } from './exercise-type-query';
@@ -11,7 +11,7 @@ import { validateDisplayTemplate, validateExerciseTypeName, validateHasBreak } f
  * Crea un tipo de ejercicio en el catálogo.
  *
  * Valida y normaliza antes de tocar la base de datos. El id lo genera la
- * propia acción (`crypto.randomUUID`) para poder releer la fila y devolverla.
+ * propia acción (`generateUuid`) para poder releer la fila y devolverla.
  *
  * Si el nombre ya está en uso lanza `ExerciseTypeNameAlreadyExistsError`.
  */
@@ -24,7 +24,7 @@ export const createExerciseType = (input: CreateExerciseTypeInput): ExerciseType
     throw new ExerciseTypeNameAlreadyExistsError();
   }
 
-  const id = crypto.randomUUID();
+  const id = generateUuid();
 
   const [, insertError] = tryCatchSync(() => {
     db.insert(exerciseTypes)

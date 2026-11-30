@@ -7,6 +7,8 @@
  * sin Expo.
  */
 
+import { tryCatchSync } from './try-catch';
+
 /** Registro de sesión guardado en SecureStore. */
 export type SessionRecord = {
   /** Token aleatorio que marca la sesión como abierta. */
@@ -37,11 +39,9 @@ export const parseSessionRecord = (raw: string | null, now: number = Date.now())
     return null;
   }
 
-  let parsed: unknown;
+  const [parsed, parseError] = tryCatchSync<unknown>(() => JSON.parse(raw));
 
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
+  if (parseError) {
     // Formato antiguo (token en hexadecimal plano) o dato corrupto: se
     // invalida y el usuario vuelve a hacer login.
     return null;

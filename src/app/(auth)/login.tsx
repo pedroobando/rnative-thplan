@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 
 import {
@@ -11,9 +10,7 @@ import {
 import { useLogin } from '@/hooks';
 
 export default function LoginScreen() {
-  const { submit, submitting, error } = useLogin();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { email, password, setEmail, setPassword, submit, submitting, error } = useLogin();
 
   return (
     <KeyboardAvoidingView
@@ -59,7 +56,7 @@ export default function LoginScreen() {
 
           <ThemedPress
             type="primary"
-            onPress={() => submit(email, password)}
+            onPress={submit}
             disabled={submitting}
             accessibilityRole="button"
             accessibilityLabel="Entrar"
