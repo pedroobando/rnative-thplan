@@ -93,3 +93,38 @@ git checkout -b feature/<slug-descriptivo>
 
 - **Pantallas (`src/app/**`):** las pantallas, y los layouts de ruta, siempre se declaran como `export default function [screenName]() {...}`. Es la única excepción a la regla de arrow functions. Los helpers internos de esos archivos (componentes no exportados) sí son arrow functions.
 - **Clases de error (`src/core/actions/athlete/errors.ts`):** son clases porque los hooks necesitan `instanceof` para distinguir errores de dominio.
+
+## Flujo de datos de las pantallas
+
+Cadena obligatoria:
+
+`pantalla (src/app/**) → hook (src/hooks/[name]/) → store (src/store/[storeName]/) → acciones (src/core/actions/) → db (src/core/db/)`
+
+- **Pantallas** (`src/app/**`): solo UI. Consumen hooks desde el barrel `@/hooks`. Su estado efímero (formularios, desplegables, selección temporal) vive en `useState`.
+- **Hooks** (`src/hooks/[name]/`): deciden cuándo leer (p. ej. `useFocusEffect` para releer al enfocar) y qué derivar para la pantalla. No contienen consultas.
+- **Stores** (`src/store/[storeName]/`, Zustand): estado compartido entre pantallas, con `loading` y `error`. Llaman a `core/actions` y capturan sus errores.
+- **Acciones** (`src/core/actions/`): única capa que usa `db`. Son síncronas (el driver `expo-sqlite` de drizzle lo es: `.sync()` / `.all()`, nunca `await`) y devuelven datos tipados.
+- **Db** (`src/core/db/`): conexión y schemas. Solo la usan las acciones.
+
+### Reglas
+
+- Ninguna pantalla importa `@/core/db`, `drizzle-orm` ni `expo-sqlite`.
+- Las lecturas pasan siempre por `core/actions`.
+- Estado compartido en Zustand; estado efímero en la pantalla.
+- Los errores de dominio son clases en `src/core/actions/athlete/errors.ts`; los hooks los distinguen con `instanceof`.
+- Los errores de infraestructura se capturan con `tryCatch` / `tryCatchSync` de `src/utils/try-catch.ts`, nunca con `try/catch` directo.
+- Excepción documentada: `src/hooks/root-layout/use-database-migrations.ts` usa `db` para ejecutar las migraciones al arrancar.
+
+### Acciones existentes
+
+- `athlete/`: `getAthlete` (perfil o `null`), `registerAthlete`, `loginAthlete`, `updateAthleteProfile`; sesión (`readSessionToken`, `writeSessionToken`, `clearSessionToken`); avatar (`saveAvatarImage`, `removeAvatarImage`); validaciones de formulario (`validation.ts`).
+- `weeks/`: `getWeeksPlan` (semanas → días → bloques); `hasSeededPlan` y `seedExamplePlan` (plan de ejemplo).
+- `exercises/`: `getExerciseTypes` (catálogo de ejercicios).
+- `workouts/`: `getWorkoutDay` (un día por id).
+
+### Ejemplo real: semanas
+
+`src/app/(app)/weeks/index.tsx` → `useWeeksPlan()` (`src/hooks/weeks/use-weeks-plan.ts`, relee con `useFocusEffect`) → `useWeeksStore.load()` (`src/store/weeks/weeks-store.ts`) → `getWeeksPlan()` (`src/core/actions/weeks/get-weeks-plan.ts`) → `db` (`src/core/db/connections/client.ts`).
+
+- La semana elegida por el usuario (`selectedWeekId`) vive en el store; la semana visible se deriva en el hook.
+- Los días desplegados son estado efímero y viven en la pantalla con `useState`.
